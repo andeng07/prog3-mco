@@ -1,0 +1,1 @@
+rootProject.name = "prog3-kiosk"
