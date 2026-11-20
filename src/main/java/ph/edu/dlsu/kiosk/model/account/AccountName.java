@@ -1,15 +1,16 @@
-package ph.edu.dlsu.kiosk.model.common;
+package ph.edu.dlsu.kiosk.model.account;
 
 import lombok.*;
 import ph.edu.dlsu.kiosk.common.Result;
+import ph.edu.dlsu.kiosk.model.common.Name;
 
 @Value
-public class PersonName {
+public class AccountName {
     @NonNull Name firstName;
     Name middleName;
     @NonNull Name lastName;
 
-    private PersonName(@NonNull Name firstName, Name middleName, @NonNull Name lastName) {
+    private AccountName(@NonNull Name firstName, Name middleName, @NonNull Name lastName) {
         this.firstName = firstName;
         this.middleName = middleName;
         this.lastName = lastName;
@@ -22,7 +23,7 @@ public class PersonName {
                 .replace("{last}", lastName.getValue());
     }
 
-    public static @NonNull Result<PersonName, Name.Error> of(
+    public static @NonNull Result<AccountName, Name.Error> of(
             String firstName,
             String middleName,
             String lastName
@@ -49,7 +50,7 @@ public class PersonName {
         }
 
         return Result.success(
-                new PersonName(first.getValue(), middle, last.getValue())
+                new AccountName(first.getValue(), middle, last.getValue())
         );
     }
 }
