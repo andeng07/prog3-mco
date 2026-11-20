@@ -10,6 +10,10 @@ public class Name {
 
     @NonNull String value;
 
+    private Name(@NonNull String value) {
+        this.value = value;
+    }
+
     public static @NonNull Result<Name, Error> of(@NonNull String value) {
         if (value.isBlank())
             return Result.failure(new Error.NameBlank());
