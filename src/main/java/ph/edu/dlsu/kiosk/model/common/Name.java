@@ -27,21 +27,18 @@ public class Name {
         return Result.success(new Name(value));
     }
 
-    public static class Error {
-        @EqualsAndHashCode(callSuper = false)
+    public interface Error {
         @Value
-        public static class NameBlank extends Error {
+        class NameBlank implements Error {
         }
 
-        @EqualsAndHashCode(callSuper = false)
         @Value
-        public static class NameTooLong extends Error {
+        class NameTooLong implements Error {
             int maximumLength;
         }
 
-        @EqualsAndHashCode(callSuper = false)
         @Value
-        public static class NameTooShort extends Error {
+        class NameTooShort implements Error {
             int minimumLength;
         }
     }
