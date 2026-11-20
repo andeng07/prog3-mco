@@ -6,6 +6,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.ToString;
 
 public interface Result<T, E extends Exception> {
+    boolean isFailure();
+    boolean isSuccess();
+
     static <T, E extends Exception> Result<T, E> success(T value) {
         return new Success<>(value);
     }
@@ -20,6 +23,16 @@ public interface Result<T, E extends Exception> {
     @Getter
     final class Success<T, E extends Exception> implements Result<T, E> {
         public final T value;
+
+        @Override
+        public boolean isFailure() {
+            return false;
+        }
+
+        @Override
+        public boolean isSuccess() {
+            return true;
+        }
     }
 
     @RequiredArgsConstructor
@@ -28,5 +41,15 @@ public interface Result<T, E extends Exception> {
     @Getter
     final class Failure<T, E extends Exception> implements Result<T, E> {
         public final E error;
+
+        @Override
+        public boolean isFailure() {
+            return true;
+        }
+
+        @Override
+        public boolean isSuccess() {
+            return false;
+        }
     }
 }
