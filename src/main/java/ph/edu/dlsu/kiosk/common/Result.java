@@ -22,7 +22,7 @@ public interface Result<T, E extends Exception> {
     @EqualsAndHashCode
     @Getter
     final class Success<T, E extends Exception> implements Result<T, E> {
-        public final T value;
+        private final T value;
 
         @Override
         public boolean isFailure() {
@@ -40,7 +40,7 @@ public interface Result<T, E extends Exception> {
     @EqualsAndHashCode
     @Getter
     final class Failure<T, E extends Exception> implements Result<T, E> {
-        public final E error;
+        private final E error;
 
         @Override
         public boolean isFailure() {
