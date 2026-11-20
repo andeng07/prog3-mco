@@ -3,18 +3,12 @@ package ph.edu.dlsu.kiosk.model.common;
 import lombok.*;
 import ph.edu.dlsu.kiosk.common.Result;
 
-@Getter
-@EqualsAndHashCode
-@ToString
-public final class Name {
+@Value
+public class Name {
     public static final int MIN_LEN = 3;
     public static final int MAX_LEN = 127;
 
-    private final @NonNull String value;
-
-    private Name(@NonNull String value) {
-        this.value = value;
-    }
+    @NonNull String value;
 
     public static @NonNull Result<Name, Error> of(@NonNull String value) {
         if (value.isBlank())
@@ -31,20 +25,20 @@ public final class Name {
 
     public static class Error extends Exception {
         @EqualsAndHashCode(callSuper = false)
-        @RequiredArgsConstructor
+        @Value
         public static class NameBlank extends Error {
         }
 
         @EqualsAndHashCode(callSuper = false)
-        @RequiredArgsConstructor
+        @Value
         public static class NameTooLong extends Error {
-            public final int maximumLength;
+            int maximumLength;
         }
 
         @EqualsAndHashCode(callSuper = false)
-        @RequiredArgsConstructor
+        @Value
         public static class NameTooShort extends Error {
-            public final int minimumLength;
+            int minimumLength;
         }
     }
 }
