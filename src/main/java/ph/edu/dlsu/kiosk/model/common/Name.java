@@ -27,7 +27,7 @@ public class Name {
         return Result.success(new Name(value));
     }
 
-    public static class Error extends Exception {
+    public static class Error {
         @EqualsAndHashCode(callSuper = false)
         @Value
         public static class NameBlank extends Error {

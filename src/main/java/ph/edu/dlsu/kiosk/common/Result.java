@@ -2,13 +2,15 @@ package ph.edu.dlsu.kiosk.common;
 
 import lombok.*;
 
-@RequiredArgsConstructor
-@ToString
-@EqualsAndHashCode
-@Getter
-public final class Result<T, E extends Exception> {
-    private final T value;
-    private final E error;
+@Value
+public class Result<T, E> {
+    T value;
+    E error;
+
+    private Result(T value, E error) {
+        this.value = value;
+        this.error = error;
+    }
 
     public boolean isSuccess() {
         return value != null;
@@ -18,21 +20,11 @@ public final class Result<T, E extends Exception> {
         return error != null;
     }
 
-    private Result(@NonNull T value) {
-        this.value = value;
-        this.error = null;
+    public static @NonNull <T, E> Result<T, E> success(@NonNull T value) {
+        return new Result<>(value, null);
     }
 
-    private Result(@NonNull E error) {
-        this.value = null;
-        this.error = error;
-    }
-
-    public static <T, E extends Exception> Result<T, E> success(T value) {
-        return new Result<>(value);
-    }
-
-    public static <T, E extends Exception> Result<T, E> failure(E error) {
-        return new Result<>(error);
+    public static @NonNull <T, E> Result<T, E> failure(@NonNull E error) {
+        return new Result<>(null, error);
     }
 }
