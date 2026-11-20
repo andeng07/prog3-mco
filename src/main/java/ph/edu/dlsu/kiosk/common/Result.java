@@ -18,7 +18,7 @@ public interface Result<T, E extends Exception> {
     @ToString
     @EqualsAndHashCode
     @Getter
-    class Success<T, E extends Exception> implements Result<T, E> {
+    final class Success<T, E extends Exception> implements Result<T, E> {
         public final T value;
     }
 
@@ -26,7 +26,7 @@ public interface Result<T, E extends Exception> {
     @ToString
     @EqualsAndHashCode
     @Getter
-    class Failure<T, E extends Exception> implements Result<T, E> {
+    final class Failure<T, E extends Exception> implements Result<T, E> {
         public final E error;
     }
 }
