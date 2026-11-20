@@ -10,15 +10,13 @@ public final class Name {
     public static final int MIN_LEN = 3;
     public static final int MAX_LEN = 127;
 
-    @NonNull
-    private final String value;
+    private final @NonNull String value;
 
     private Name(@NonNull String value) {
         this.value = value;
     }
 
-    @NonNull
-    public static Result<Name, Error> of(@NonNull String value) {
+    public static @NonNull Result<Name, Error> of(@NonNull String value) {
         if (value.isBlank())
             return Result.failure(new Error.NameBlank());
 
