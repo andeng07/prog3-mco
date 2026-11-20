@@ -1,0 +1,32 @@
+package ph.edu.dlsu.kiosk.common;
+
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.ToString;
+
+public interface Result<T, E extends Exception> {
+    static <T, E extends Exception> Result<T, E> success(T value) {
+        return new Success<>(value);
+    }
+
+    static <T, E extends Exception> Result<T, E> failure(E error) {
+        return new Failure<>(error);
+    }
+
+    @RequiredArgsConstructor
+    @ToString
+    @EqualsAndHashCode
+    @Getter
+    class Success<T, E extends Exception> implements Result<T, E> {
+        public final T value;
+    }
+
+    @RequiredArgsConstructor
+    @ToString
+    @EqualsAndHashCode
+    @Getter
+    class Failure<T, E extends Exception> implements Result<T, E> {
+        public final E error;
+    }
+}
