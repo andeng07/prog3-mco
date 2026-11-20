@@ -5,9 +5,16 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.ToString;
 
+import java.util.function.Function;
+
 public interface Result<T, E extends Exception> {
     boolean isFailure();
     boolean isSuccess();
+
+    <R> R fold(
+            Function<T, R> onSuccess,
+            Function<E, R> onFailure
+    );
 
     static <T, E extends Exception> Result<T, E> success(T value) {
         return new Success<>(value);
@@ -33,6 +40,11 @@ public interface Result<T, E extends Exception> {
         public boolean isSuccess() {
             return true;
         }
+
+        @Override
+        public <R> R fold(Function<T, R> onSuccess, Function<E, R> onFailure) {
+            return onSuccess.apply(value);
+        }
     }
 
     @RequiredArgsConstructor
@@ -50,6 +62,11 @@ public interface Result<T, E extends Exception> {
         @Override
         public boolean isSuccess() {
             return false;
+        }
+
+        @Override
+        public <R> R fold(Function<T, R> onSuccess, Function<E, R> onFailure) {
+            return onFailure.apply(error);
         }
     }
 }
