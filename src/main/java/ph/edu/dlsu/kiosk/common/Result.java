@@ -1,72 +1,38 @@
 package ph.edu.dlsu.kiosk.common;
 
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-import lombok.ToString;
+import lombok.*;
 
-import java.util.function.Function;
+@RequiredArgsConstructor
+@ToString
+@EqualsAndHashCode
+@Getter
+public final class Result<T, E extends Exception> {
+    private final T value;
+    private final E error;
 
-public interface Result<T, E extends Exception> {
-    boolean isFailure();
-    boolean isSuccess();
-
-    <R> R fold(
-            Function<T, R> onSuccess,
-            Function<E, R> onFailure
-    );
-
-    static <T, E extends Exception> Result<T, E> success(T value) {
-        return new Success<>(value);
+    public boolean isSuccess() {
+        return value != null;
     }
 
-    static <T, E extends Exception> Result<T, E> failure(E error) {
-        return new Failure<>(error);
+    public boolean isFailure() {
+        return error != null;
     }
 
-    @RequiredArgsConstructor
-    @ToString
-    @EqualsAndHashCode
-    @Getter
-    final class Success<T, E extends Exception> implements Result<T, E> {
-        private final T value;
-
-        @Override
-        public boolean isFailure() {
-            return false;
-        }
-
-        @Override
-        public boolean isSuccess() {
-            return true;
-        }
-
-        @Override
-        public <R> R fold(Function<T, R> onSuccess, Function<E, R> onFailure) {
-            return onSuccess.apply(value);
-        }
+    private Result(@NonNull T value) {
+        this.value = value;
+        this.error = null;
     }
 
-    @RequiredArgsConstructor
-    @ToString
-    @EqualsAndHashCode
-    @Getter
-    final class Failure<T, E extends Exception> implements Result<T, E> {
-        private final E error;
+    private Result(@NonNull E error) {
+        this.value = null;
+        this.error = error;
+    }
 
-        @Override
-        public boolean isFailure() {
-            return true;
-        }
+    public static <T, E extends Exception> Result<T, E> success(T value) {
+        return new Result<>(value);
+    }
 
-        @Override
-        public boolean isSuccess() {
-            return false;
-        }
-
-        @Override
-        public <R> R fold(Function<T, R> onSuccess, Function<E, R> onFailure) {
-            return onFailure.apply(error);
-        }
+    public static <T, E extends Exception> Result<T, E> failure(E error) {
+        return new Result<>(error);
     }
 }
