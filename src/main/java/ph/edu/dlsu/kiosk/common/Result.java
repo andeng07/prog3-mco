@@ -13,14 +13,14 @@ public class Result<T, E> {
     }
 
     public boolean isSuccess() {
-        return value != null;
+        return error == null;
     }
 
     public boolean isFailure() {
-        return error != null;
+        return !isSuccess();
     }
 
-    public static @NonNull <T, E> Result<T, E> success(@NonNull T value) {
+    public static @NonNull <T, E> Result<T, E> success(T value) {
         return new Result<>(value, null);
     }
 
