@@ -17,4 +17,12 @@ public class Account<T extends Enum<T> & Permission> {
     private @NonNull Email email;
     private @NonNull Password password;
     private @NonNull PermissionSet<T> permissions;
+
+    public Account(Account<T> other) {
+        this.id = other.id;
+        this.name = other.name;
+        this.email = other.email;
+        this.password = other.password;
+        this.permissions = other.permissions;
+    }
 }
