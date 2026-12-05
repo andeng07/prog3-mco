@@ -11,7 +11,7 @@ import ph.edu.dlsu.kiosk.model.common.Id;
 public abstract class Account {
     @EqualsAndHashCode.Include
     @Setter(value = AccessLevel.NONE)
-    private final Id<Account, Integer> id;
+    private final @NonNull Id<Account, Integer> id;
     private @NonNull AccountName name;
     private @NonNull Email email;
     private @NonNull Password password;
