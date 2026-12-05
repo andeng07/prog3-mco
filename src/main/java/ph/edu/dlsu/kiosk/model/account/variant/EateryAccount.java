@@ -5,6 +5,7 @@ import lombok.NonNull;
 import lombok.Setter;
 import ph.edu.dlsu.kiosk.model.account.Account;
 import ph.edu.dlsu.kiosk.model.account.AccountName;
+import ph.edu.dlsu.kiosk.model.account.permission.Permission;
 import ph.edu.dlsu.kiosk.model.common.Email;
 import ph.edu.dlsu.kiosk.model.account.Password;
 import ph.edu.dlsu.kiosk.model.account.permission.PermissionSet;
@@ -24,10 +25,12 @@ public class EateryAccount extends Account {
             @NonNull Id<Eatery, Integer> eateryId,
             @NonNull AccountName name,
             @NonNull Email email,
-            @NonNull Password password
-    ) {
+            @NonNull Password password,
+            @NonNull PermissionSet<EateryPermission> permissions
+            ) {
         super(id, name, email, password);
         this.eateryId = eateryId;
+        this.permissions = permissions;
     }
 
     public EateryAccount(EateryAccount other) {
