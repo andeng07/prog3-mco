@@ -1,9 +1,10 @@
 package ph.edu.dlsu.kiosk.persistence;
 
 import lombok.Getter;
+import lombok.NonNull;
 import ph.edu.dlsu.kiosk.model.account.Account;
-import ph.edu.dlsu.kiosk.model.account.permission.Permission;
 import ph.edu.dlsu.kiosk.model.common.Id;
+import ph.edu.dlsu.kiosk.model.common.Copyable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,18 +13,21 @@ import java.util.stream.IntStream;
 
 public class AccountRepository {
     @Getter
-    private final List<Account<?>> accounts = new ArrayList<>();
+    private final List<Account> accounts = new ArrayList<>();
 
-    public <T extends Enum<T> & Permission> Optional<Account<?>> getAccount(
-            Id<Account<T>, Integer> accountId
+    public <T extends Account & Copyable<T>> Optional<@NonNull T> getAccount(
+            Class<T> typeClass,
+            Id<Account, Integer> accountId
     ) {
         return accounts.stream()
+                .filter(it -> it.getClass().equals(typeClass))
                 .filter(it -> it.getId().equals(accountId))
-                .<Account<?>>map(Account::new)
+                .map(typeClass::cast)
+                .map(Copyable::copy)
                 .findFirst();
     }
 
-    public boolean save(Account<?> account) {
+    public boolean save(Account account) {
         IntStream.range(0, accounts.size())
                 .filter(it -> accounts.get(it).getId().equals(account.getId()))
                 .findFirst()
@@ -32,15 +36,15 @@ public class AccountRepository {
         return true;
     }
 
-    public boolean delete(Id<Account<?>, Integer> id) {
+    public boolean delete(Id<Account, Integer> id) {
         return accounts.removeIf(it -> it.getId().equals(id));
     }
 
-    public <T extends Enum<T> & Permission> boolean exists(Account<T> account) {
+    public boolean exists(Account account) {
         return exists(account.getId());
     }
 
-    public <T extends Enum<T> & Permission> boolean exists(Id<Account<T>, Integer> id) {
+    public boolean exists(Id<Account, Integer> id) {
         return accounts.stream()
                 .anyMatch(account -> account.getId().equals(id));
     }
