@@ -1,153 +1,81 @@
-
 package ph.edu.dlsu.kiosk.model.common;
 
 import lombok.*;
 import ph.edu.dlsu.kiosk.common.Result;
 
-import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 
 @Value
 public class Email {
-    public static final int MAX_LOCAL_PART_LENGTH = 64;
-    public static final int MAX_DOMAIN_LENGTH = 255;
-    public static final int MAX_EMAIL_LENGTH = 254;
-    public static final int MAX_DOMAIN_LABEL_LENGTH = 63;
+    public static final int MAX_LEN = 254;
+    public static final int MAX_LOCAL_LEN = 64;
+    public static final int MAX_DOMAIN_LEN = 255;
+    public static final int MAX_LABEL_LEN = 63;
 
-    String username;
-    String domain;
+    @NonNull
+    String value;
 
-    private Email(String username, String domain) {
-        this.username = username;
-        this.domain = domain;
+    private Email(@NonNull String value) {
+        this.value = value;
     }
 
-    public static @NonNull Result<Email, EmailError> of(String value) {
+    public static @NonNull Result<Email, Error> of(@NonNull String value) {
         if (value.isBlank())
-            return Result.failure(new EmailError.EmailBlank());
+            return Result.failure(new Error.EmailBlank());
 
-        if (value.getBytes(StandardCharsets.UTF_8).length > MAX_EMAIL_LENGTH)
-            return Result.failure(new EmailError.EmailTooLong(MAX_EMAIL_LENGTH));
+        if (value.length() > MAX_LEN)
+            return Result.failure(new Error.EmailTooLong(MAX_LEN));
 
         int atIndex = value.indexOf('@');
 
-        if (atIndex == -1)
-            return Result.failure(new EmailError.MissingAtSeparator());
+        if (atIndex <= 0 || atIndex != value.lastIndexOf('@') || atIndex == value.length() - 1)
+            return Result.failure(new Error.InvalidEmail());
 
-        if (atIndex != value.lastIndexOf('@'))
-            return Result.failure(new EmailError.MultipleAtSeparators());
-
-        String username = value.substring(0, atIndex);
+        String local = value.substring(0, atIndex);
         String domain = value.substring(atIndex + 1);
 
-        Result<Void, EmailError> usernameValidationResult = validateUsername(username);
-        Result<Void, EmailError> domainValidationResult = validateDomain(domain);
+        if (!isValidLocal(local) || !isValidDomain(domain))
+            return Result.failure(new Error.InvalidEmail());
 
-        if (usernameValidationResult.isFailure())
-            return Result.failure(usernameValidationResult.getError());
-
-        if (domainValidationResult.isFailure())
-            return Result.failure(domainValidationResult.getError());
-
-        return Result.success(new Email(username, domain));
+        return Result.success(new Email(value));
     }
 
-    private static @NonNull Result<Void, EmailError> validateUsername(String value) {
-        if (value.isEmpty())
-            return Result.failure(new EmailError.LocalPartEmpty());
-
-        if (value.getBytes(StandardCharsets.UTF_8).length > MAX_LOCAL_PART_LENGTH)
-            return Result.failure(new EmailError.LocalPartTooLong(MAX_LOCAL_PART_LENGTH));
-
-        if (!value.matches(
-                "[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(\\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*"
-        ))
-            return Result.failure(new EmailError.InvalidLocalPart());
-
-        return Result.success(null);
+    private static boolean isValidLocal(String value) {
+        return value.length() <= MAX_LOCAL_LEN
+                && !value.startsWith(".")
+                && !value.endsWith(".")
+                && !value.contains("..")
+                && value.chars().allMatch(c ->
+                Character.isLetterOrDigit(c) || "!#$%&'*+/=?^_`{|}~.-".indexOf(c) >= 0
+        );
     }
 
-    private static @NonNull Result<Void, EmailError> validateDomain(String value) {
-        if (value.isEmpty())
-            return Result.failure(new EmailError.DomainEmpty());
-
-        if (value.getBytes(StandardCharsets.UTF_8).length > MAX_DOMAIN_LENGTH)
-            return Result.failure(new EmailError.DomainTooLong(MAX_DOMAIN_LENGTH));
-
+    private static boolean isValidDomain(String value) {
         String[] labels = value.split("\\.", -1);
 
-        if (labels.length < 2)
-            return Result.failure(new EmailError.InvalidDomain());
-
-        for (String label : labels) {
-            if (label.isEmpty())
-                return Result.failure(new EmailError.DomainLabelEmpty());
-
-            if (label.length() > MAX_DOMAIN_LABEL_LENGTH)
-                return Result.failure(new EmailError.DomainLabelTooLong(MAX_DOMAIN_LABEL_LENGTH));
-
-            if (!label.matches("[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?"))
-                return Result.failure(new EmailError.InvalidDomainLabel(label));
-        }
-
-        return Result.success(null);
+        return value.length() <= MAX_DOMAIN_LEN &&
+                labels.length >= 2 &&
+                Arrays.stream(labels).allMatch(label ->
+                        !label.isEmpty()
+                                && label.length() <= MAX_LABEL_LEN
+                                && Character.isLetterOrDigit(label.charAt(0))
+                                && Character.isLetterOrDigit(label.charAt(label.length() - 1))
+                                && label.chars().allMatch(c -> Character.isLetterOrDigit(c) || c == '-')
+                );
     }
 
-    public interface EmailError {
+    public interface Error {
         @Value
-        class EmailBlank implements EmailError {
+        class EmailBlank implements Error {
         }
 
         @Value
-        class EmailTooLong implements EmailError {
+        class EmailTooLong implements Error {
             int maximumLength;
         }
 
         @Value
-        class MissingAtSeparator implements EmailError {
-        }
-
-        @Value
-        class MultipleAtSeparators implements EmailError {
-        }
-
-        @Value
-        class LocalPartEmpty implements EmailError {
-        }
-
-        @Value
-        class DomainEmpty implements EmailError {
-        }
-
-        @Value
-        class LocalPartTooLong implements EmailError {
-            int maximumLength;
-        }
-
-        @Value
-        class InvalidLocalPart implements EmailError {
-        }
-
-        @Value
-        class InvalidDomain implements EmailError {
-        }
-
-        @Value
-        class DomainTooLong implements EmailError {
-            int maximumLength;
-        }
-
-        @Value
-        class DomainLabelEmpty implements EmailError {
-        }
-
-        @Value
-        class DomainLabelTooLong implements EmailError {
-            int maximumLength;
-        }
-
-        @Value
-        class InvalidDomainLabel implements EmailError {
-            String label;
+        class InvalidEmail implements Error {
         }
     }
 }
