@@ -1,4 +1,33 @@
 package ph.edu.dlsu.kiosk.model.menu;
 
+import lombok.Value;
+import ph.edu.dlsu.kiosk.common.Result;
+
+@Value
 public class Price {
+    long value;
+
+    private Price(long value) {
+        this.value = value;
+    }
+
+    private static Result<Price, Error> ofCentavos(long value) {
+        boolean isNegative = value < 0;
+
+        if (isNegative)
+            return Result.failure(new Error.NegativePrice());
+
+        return Result.success(new Price(value));
+    }
+
+    private static Result<Price, Error> ofPeso(long value) {
+        return ofCentavos(value * 100);
+    }
+
+    public interface Error {
+        @Value
+        class NegativePrice implements Error {
+
+        }
+    }
 }
