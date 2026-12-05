@@ -16,6 +16,7 @@ public class Eatery {
     private @NonNull Email email;
     private @NonNull Status status;
     private @NonNull PhoneNumber phoneNumber;
+    private @NonNull Name location;
 
     public boolean open() {
         boolean isOpen = status == Status.OPEN;
