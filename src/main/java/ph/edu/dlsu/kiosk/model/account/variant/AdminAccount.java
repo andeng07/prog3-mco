@@ -27,13 +27,13 @@ public class AdminAccount extends Account implements Copyable<AdminAccount> {
         this.permissions = permissions;
     }
 
-    public AdminAccount(AdminAccount other) {
+    public AdminAccount(@NonNull AdminAccount other) {
         super(other.getId(), other.getName(), other.getEmail(), other.getPassword());
         this.permissions = getPermissions();
     }
 
     @Override
-    public AdminAccount copy() {
+    public @NonNull AdminAccount copy() {
         return new AdminAccount(this);
     }
 }

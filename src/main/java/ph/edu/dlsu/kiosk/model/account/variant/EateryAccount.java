@@ -33,14 +33,14 @@ public class EateryAccount extends Account implements Copyable<EateryAccount> {
         this.permissions = permissions;
     }
 
-    public EateryAccount(EateryAccount other) {
+    public EateryAccount(@NonNull EateryAccount other) {
         super(other.getId(), other.getName(), other.getEmail(), other.getPassword());
         this.eateryId = other.eateryId;
         this.permissions = other.getPermissions();
     }
 
     @Override
-    public EateryAccount copy() {
+    public @NonNull EateryAccount copy() {
         return new EateryAccount(this);
     }
 }

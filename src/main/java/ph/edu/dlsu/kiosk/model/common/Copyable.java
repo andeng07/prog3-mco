@@ -1,5 +1,7 @@
 package ph.edu.dlsu.kiosk.model.common;
 
+import lombok.NonNull;
+
 public interface Copyable<T> {
-    T copy();
+    @NonNull T copy();
 }
