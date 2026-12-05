@@ -9,18 +9,30 @@ import ph.edu.dlsu.kiosk.model.common.Email;
 import ph.edu.dlsu.kiosk.model.account.Password;
 import ph.edu.dlsu.kiosk.model.account.permission.PermissionSet;
 import ph.edu.dlsu.kiosk.model.common.Id;
+import ph.edu.dlsu.kiosk.model.eatery.Eatery;
 
 public class EateryAccount extends Account {
+    @Getter
+    private final @NonNull Id<Eatery, Integer> eateryId;
+
     @Getter
     @Setter
     private @NonNull PermissionSet<EateryPermission> permissions;
 
-    public EateryAccount(Id<Account, Integer> id, @NonNull AccountName name, @NonNull Email email, @NonNull Password password) {
+    public EateryAccount(
+            @NonNull Id<Account, Integer> id,
+            @NonNull Id<Eatery, Integer> eateryId,
+            @NonNull AccountName name,
+            @NonNull Email email,
+            @NonNull Password password
+    ) {
         super(id, name, email, password);
+        this.eateryId = eateryId;
     }
 
     public EateryAccount(EateryAccount other) {
         super(other.getId(), other.getName(), other.getEmail(), other.getPassword());
+        this.eateryId = other.eateryId;
         this.permissions = other.getPermissions();
     }
 }
