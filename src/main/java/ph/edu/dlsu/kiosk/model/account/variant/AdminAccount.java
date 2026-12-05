@@ -34,6 +34,6 @@ public class AdminAccount extends Account implements Copyable<AdminAccount> {
 
     @Override
     public AdminAccount copy() {
-        return null;
+        return new AdminAccount(this);
     }
 }

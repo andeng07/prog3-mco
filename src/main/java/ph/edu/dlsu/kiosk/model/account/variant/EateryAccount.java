@@ -5,14 +5,14 @@ import lombok.NonNull;
 import lombok.Setter;
 import ph.edu.dlsu.kiosk.model.account.Account;
 import ph.edu.dlsu.kiosk.model.account.AccountName;
-import ph.edu.dlsu.kiosk.model.account.permission.Permission;
+import ph.edu.dlsu.kiosk.model.common.Copyable;
 import ph.edu.dlsu.kiosk.model.common.Email;
 import ph.edu.dlsu.kiosk.model.account.Password;
 import ph.edu.dlsu.kiosk.model.account.permission.PermissionSet;
 import ph.edu.dlsu.kiosk.model.common.Id;
 import ph.edu.dlsu.kiosk.model.eatery.Eatery;
 
-public class EateryAccount extends Account {
+public class EateryAccount extends Account implements Copyable<EateryAccount> {
     @Getter
     private final @NonNull Id<Eatery, Integer> eateryId;
 
@@ -27,7 +27,7 @@ public class EateryAccount extends Account {
             @NonNull Email email,
             @NonNull Password password,
             @NonNull PermissionSet<EateryPermission> permissions
-            ) {
+    ) {
         super(id, name, email, password);
         this.eateryId = eateryId;
         this.permissions = permissions;
@@ -37,5 +37,10 @@ public class EateryAccount extends Account {
         super(other.getId(), other.getName(), other.getEmail(), other.getPassword());
         this.eateryId = other.eateryId;
         this.permissions = other.getPermissions();
+    }
+
+    @Override
+    public EateryAccount copy() {
+        return new EateryAccount(this);
     }
 }
