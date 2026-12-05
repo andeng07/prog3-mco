@@ -14,6 +14,7 @@ public class Eatery {
     private final @NonNull Id<Eatery, Integer> id;
     private @NonNull Name name;
     private @NonNull Email email;
+    @Setter(AccessLevel.NONE)
     private @NonNull Status status;
     private @NonNull PhoneNumber phoneNumber;
     private @NonNull Name location;
