@@ -17,7 +17,7 @@ public class AccountRepository {
 
     public <T extends Account & Copyable<T>> Optional<@NonNull T> getAccount(
             Class<T> typeClass,
-            Id<Account, Integer> accountId
+            Id<T, Integer> accountId
     ) {
         return accounts.stream()
                 .filter(it -> it.getClass().equals(typeClass))
