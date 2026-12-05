@@ -14,24 +14,28 @@ public class Eatery {
     private final @NonNull Id<Eatery, Integer> id;
     private @NonNull Name name;
     private @NonNull Email email;
-    @Setter(AccessLevel.NONE)
+    @Getter(AccessLevel.NONE) @Setter(AccessLevel.NONE)
     private @NonNull Status status;
     private @NonNull PhoneNumber phoneNumber;
     private @NonNull Name location;
 
-    public boolean open() {
-        boolean isOpen = status == Status.OPEN;
+    public boolean isOpen() {
+        return status == Status.OPEN;
+    }
 
-        if (isOpen) return false;
+    public boolean open() {
+        if (isOpen()) return false;
 
         status = Status.OPEN;
         return true;
     }
 
-    public boolean close() {
-        boolean isClosed = status == Status.OPEN;
+    public boolean isClosed() {
+        return status == Status.CLOSED;
+    }
 
-        if (isClosed) return false;
+    public boolean close() {
+        if (isClosed()) return false;
 
         status = Status.OPEN;
         return true;
