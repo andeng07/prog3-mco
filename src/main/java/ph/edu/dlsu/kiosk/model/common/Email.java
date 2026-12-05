@@ -1,5 +1,5 @@
 
-package ph.edu.dlsu.kiosk.model.account;
+package ph.edu.dlsu.kiosk.model.common;
 
 import lombok.*;
 import ph.edu.dlsu.kiosk.common.Result;

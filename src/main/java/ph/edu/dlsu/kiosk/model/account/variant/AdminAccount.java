@@ -5,7 +5,7 @@ import lombok.NonNull;
 import lombok.Setter;
 import ph.edu.dlsu.kiosk.model.account.Account;
 import ph.edu.dlsu.kiosk.model.account.AccountName;
-import ph.edu.dlsu.kiosk.model.account.Email;
+import ph.edu.dlsu.kiosk.model.common.Email;
 import ph.edu.dlsu.kiosk.model.account.Password;
 import ph.edu.dlsu.kiosk.model.account.permission.PermissionSet;
 import ph.edu.dlsu.kiosk.model.common.Id;

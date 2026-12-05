@@ -1,6 +1,7 @@
 package ph.edu.dlsu.kiosk.model.account;
 
 import lombok.*;
+import ph.edu.dlsu.kiosk.model.common.Email;
 import ph.edu.dlsu.kiosk.model.common.Id;
 
 @AllArgsConstructor
