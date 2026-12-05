@@ -16,8 +16,15 @@ public class AdminAccount extends Account implements Copyable<AdminAccount> {
     @Setter
     private @NonNull PermissionSet<AdminPermission> permissions;
 
-    public AdminAccount(Id<Account, Integer> id, @NonNull AccountName name, @NonNull Email email, @NonNull Password password) {
+    public AdminAccount(
+            @NonNull Id<Account, Integer> id,
+            @NonNull AccountName name,
+            @NonNull Email email,
+            @NonNull Password password,
+            @NonNull PermissionSet<AdminPermission> permissions
+    ) {
         super(id, name, email, password);
+        this.permissions = permissions;
     }
 
     public AdminAccount(AdminAccount other) {
