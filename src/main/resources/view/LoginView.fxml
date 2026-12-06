@@ -40,7 +40,7 @@
 
             <VBox spacing="6.0">
                 <Label text="Email"/>
-                <TextField fx:id="emailField" promptText="Enter your account ID"/>
+                <TextField fx:id="emailField" promptText="Enter your email"/>
             </VBox>
 
             <VBox>
