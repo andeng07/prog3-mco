@@ -1,5 +1,7 @@
 plugins {
     id("java")
+    application
+    id("org.openjfx.javafxplugin") version "0.1.0"
 }
 
 group = "ph.edu.dlsu.kiosk"
@@ -23,4 +25,14 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+}
+
+javafx {
+    version = "21"
+    modules("javafx.controls", "javafx.fxml")
+}
+
+application {
+    mainModule.set("ph.edu.dlsu.kiosk")
+    mainClass.set("ph.edu.dlsu.kiosk.Main")
 }
