@@ -5,13 +5,15 @@ import ph.edu.dlsu.kiosk.common.Result;
 
 @Value
 public class Price {
+    public static final Price ZERO = new Price(0);
+
     long value;
 
     private Price(long value) {
         this.value = value;
     }
 
-    private static Result<Price, Error> ofCentavos(long value) {
+    public static Result<Price, Error> ofCentavos(long value) {
         boolean isNegative = value < 0;
 
         if (isNegative)
@@ -20,7 +22,7 @@ public class Price {
         return Result.success(new Price(value));
     }
 
-    private static Result<Price, Error> ofPeso(long value) {
+    public static Result<Price, Error> ofPeso(long value) {
         return ofCentavos(value * 100);
     }
 
