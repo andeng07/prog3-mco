@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="ph.edu.dlsu.kiosk.controller.eatery.MenuController" spacing="16.0" visible="false">
@@ -29,9 +27,7 @@
             <TableColumn fx:id="menuIdColumn" text="Item ID" prefWidth="90.0"/>
             <TableColumn fx:id="menuNameColumn" text="Name" prefWidth="200.0"/>
             <TableColumn fx:id="menuPriceColumn" text="Price" prefWidth="130.0"/>
-            <TableColumn fx:id="menuIngredientsColumn" text="Ingredient IDs" prefWidth="240.0"/>
             <TableColumn fx:id="menuStatusColumn" text="Status" prefWidth="130.0"/>
-            <TableColumn fx:id="menuAvailabilityColumn" text="Available" prefWidth="110.0"/>
         </columns>
     </TableView>
 </VBox>

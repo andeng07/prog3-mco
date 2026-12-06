@@ -14,6 +14,8 @@ import ph.edu.dlsu.kiosk.model.account.variant.EateryAccount;
 import ph.edu.dlsu.kiosk.model.common.Email;
 import ph.edu.dlsu.kiosk.model.common.Id;
 import ph.edu.dlsu.kiosk.persistence.AccountRepository;
+import ph.edu.dlsu.kiosk.persistence.IngredientRepository;
+import ph.edu.dlsu.kiosk.persistence.MenuItemRepository;
 import ph.edu.dlsu.kiosk.persistence.OrderRepository;
 
 import java.io.IOException;
@@ -23,6 +25,8 @@ public class ViewManager {
     private final Stage stage;
     private final AccountRepository accountRepository;
     private final OrderRepository orderRepository;
+    private final MenuItemRepository menuItemRepository;
+    private final IngredientRepository ingredientRepository;
 
     public void showLogin() throws IOException {
         FXMLLoader loader = new FXMLLoader(
@@ -57,7 +61,7 @@ public class ViewManager {
 
         EateryController controller = loader.getController();
         controller.setViewManager(this);
-        controller.initializePages(account, orderRepository);
+        controller.initializePages(account, orderRepository, menuItemRepository, ingredientRepository);
 
         stage.setScene(new Scene(root));
         stage.show();

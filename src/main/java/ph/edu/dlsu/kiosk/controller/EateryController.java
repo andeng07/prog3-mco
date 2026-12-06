@@ -8,6 +8,8 @@ import javafx.scene.layout.VBox;
 import lombok.Setter;
 import ph.edu.dlsu.kiosk.controller.eatery.*;
 import ph.edu.dlsu.kiosk.model.account.variant.EateryAccount;
+import ph.edu.dlsu.kiosk.persistence.IngredientRepository;
+import ph.edu.dlsu.kiosk.persistence.MenuItemRepository;
 import ph.edu.dlsu.kiosk.persistence.OrderRepository;
 import ph.edu.dlsu.kiosk.view.ViewManager;
 
@@ -20,7 +22,6 @@ public class EateryController {
     @FXML
     private StackPane contentStackPane;
 
-    // Included root nodes (for navigation)
     @FXML private VBox dashboard;
     @FXML private VBox orders;
     @FXML private VBox menu;
@@ -28,7 +29,6 @@ public class EateryController {
     @FXML private VBox statistics;
     @FXML private ScrollPane settings;
 
-    // Included controllers (for communication)
     @FXML private DashboardController dashboardController;
     @FXML private OrdersController ordersController;
     @FXML private MenuController menuController;
@@ -48,9 +48,10 @@ public class EateryController {
         contentStackPane.getChildren().setAll(page);
     }
 
-    public void initializePages(EateryAccount account, OrderRepository orderRepository) {
+    public void initializePages(EateryAccount account, OrderRepository orderRepository, MenuItemRepository menuItemRepository, IngredientRepository ingredientRepository) {
         dashboardController.initialize(account, orderRepository);
         ordersController.initialize(account, orderRepository);
+        menuController.initialize(account, menuItemRepository, ingredientRepository);
     }
 
     @FXML

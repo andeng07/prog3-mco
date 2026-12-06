@@ -30,8 +30,10 @@ public class Main extends Application {
     public void start(Stage primaryStage) throws IOException {
         AccountRepository accountRepository = new AccountRepository();
         OrderRepository orderRepository = new OrderRepository();
+        MenuItemRepository menuItemRepository = new MenuItemRepository();
+        IngredientRepository ingredientRepository = new IngredientRepository();
 
-        ViewManager viewManager = new ViewManager(primaryStage, accountRepository, orderRepository);
+        ViewManager viewManager = new ViewManager(primaryStage, accountRepository, orderRepository, menuItemRepository, ingredientRepository);
         viewManager.showEatery(null);
 
         primaryStage.setMinWidth(400.0);
