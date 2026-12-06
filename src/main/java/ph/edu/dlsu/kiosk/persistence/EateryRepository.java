@@ -1,7 +1,10 @@
 package ph.edu.dlsu.kiosk.persistence;
 
+import ph.edu.dlsu.kiosk.model.common.Email;
 import ph.edu.dlsu.kiosk.model.common.Id;
+import ph.edu.dlsu.kiosk.model.common.Name;
 import ph.edu.dlsu.kiosk.model.eatery.Eatery;
+import ph.edu.dlsu.kiosk.model.eatery.PhoneNumber;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -10,6 +13,19 @@ import java.util.stream.IntStream;
 
 public class EateryRepository {
     private final List<Eatery> eateries = new ArrayList<>();
+
+    {
+        eateries.add(
+                new Eatery(
+                        new Id<>(1),
+                        Name.of("Kitchen City").getValue(),
+                        Email.of("kitchen_city@dlsu.edu.ph").getValue(),
+                        Eatery.Status.OPEN,
+                        PhoneNumber.of("09273380601").getValue(),
+                        Name.of("University Hall - Laguna Campus").getValue()
+                )
+        );
+    }
 
     public List<Eatery> getEateries() {
         return eateries.stream().map(Eatery::new).toList();

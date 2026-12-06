@@ -33,8 +33,6 @@
                     <Insets top="8.0"/>
                 </VBox.margin>
             </Label>
-            <Button fx:id="statisticsNavButton" text="Statistics" maxWidth="Infinity" onAction="#handleShowStatistics"/>
-            <Button fx:id="settingsNavButton" text="Settings" maxWidth="Infinity" onAction="#handleShowSettings"/>
             <Region VBox.vgrow="ALWAYS"/>
             <Separator/>
             <Button fx:id="signOutButton" text="Sign Out" maxWidth="Infinity" onAction="#handleSignOut"/>

@@ -41,7 +41,7 @@ public class Eatery {
     public boolean close() {
         if (isClosed()) return false;
 
-        status = Status.OPEN;
+        status = Status.CLOSED;
         return true;
     }
 

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ph.edu.dlsu.kiosk.controller.admin.EateriesController"
+      spacing="16.0">
+
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <Label text="Eateries"
+               style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button fx:id="addEateryButton"
+                text="Add"
+                onAction="#handleAddEatery"/>
+
+        <Button fx:id="editEateryButton"
+                text="Edit"
+                onAction="#handleEditEatery"/>
+
+        <Button fx:id="deleteEateryButton"
+                text="Delete"
+                onAction="#handleDeleteEatery"/>
+    </HBox>
+
+    <TableView fx:id="eateriesTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="eateryIdColumn"
+                         text="ID" prefWidth="60.0"/>
+
+            <TableColumn fx:id="eateryNameColumn"
+                         text="Name" prefWidth="160.0"/>
+
+            <TableColumn fx:id="eateryEmailColumn"
+                         text="Email" prefWidth="190.0"/>
+
+            <TableColumn fx:id="eateryPhoneColumn"
+                         text="Phone" prefWidth="130.0"/>
+
+            <TableColumn fx:id="eateryLocationColumn"
+                         text="Location" prefWidth="180.0"/>
+
+            <TableColumn fx:id="eateryStatusColumn"
+                         text="Status" prefWidth="90.0"/>
+        </columns>
+    </TableView>
+
+</VBox>

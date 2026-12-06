@@ -2,7 +2,6 @@ package ph.edu.dlsu.kiosk;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
-import ph.edu.dlsu.kiosk.controller.EateryController;
 import ph.edu.dlsu.kiosk.controller.LoginController;
 import ph.edu.dlsu.kiosk.controller.eatery.DashboardController;
 import ph.edu.dlsu.kiosk.controller.eatery.OrdersController;
@@ -12,7 +11,6 @@ import ph.edu.dlsu.kiosk.model.menu.MenuItem;
 import ph.edu.dlsu.kiosk.model.order.Order;
 import ph.edu.dlsu.kiosk.model.order.OrderLine;
 import ph.edu.dlsu.kiosk.persistence.*;
-import ph.edu.dlsu.kiosk.utility.uml.ClassResolver;
 import ph.edu.dlsu.kiosk.utility.uml.UMLFormatter;
 import ph.edu.dlsu.kiosk.view.ViewManager;
 
@@ -32,9 +30,10 @@ public class Main extends Application {
         OrderRepository orderRepository = new OrderRepository();
         MenuItemRepository menuItemRepository = new MenuItemRepository();
         IngredientRepository ingredientRepository = new IngredientRepository();
+        EateryRepository eateryRepository = new EateryRepository();
 
-        ViewManager viewManager = new ViewManager(primaryStage, accountRepository, orderRepository, menuItemRepository, ingredientRepository);
-        viewManager.showEatery(null);
+        ViewManager viewManager = new ViewManager(primaryStage, accountRepository, orderRepository, menuItemRepository, ingredientRepository, eateryRepository);
+        viewManager.showLogin();
 
         primaryStage.setMinWidth(400.0);
         primaryStage.setMinHeight(400.0);

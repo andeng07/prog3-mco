@@ -81,7 +81,7 @@ public class LoginController {
         }
 
         switch (account) {
-            case AdminAccount _ -> System.out.println("To be implemented");
+            case AdminAccount a -> viewManager.showAdmin(a);
             case EateryAccount a -> viewManager.showEatery(a);
             default -> showError("An unexpected error occurred.");
         }

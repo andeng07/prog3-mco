@@ -2,6 +2,10 @@ package ph.edu.dlsu.kiosk.persistence;
 
 import lombok.NonNull;
 import ph.edu.dlsu.kiosk.model.account.Account;
+import ph.edu.dlsu.kiosk.model.account.AccountName;
+import ph.edu.dlsu.kiosk.model.account.Password;
+import ph.edu.dlsu.kiosk.model.account.permission.PermissionSet;
+import ph.edu.dlsu.kiosk.model.account.variant.AdminAccount;
 import ph.edu.dlsu.kiosk.model.common.Email;
 import ph.edu.dlsu.kiosk.model.common.Id;
 import ph.edu.dlsu.kiosk.model.common.Copyable;
@@ -13,6 +17,18 @@ import java.util.stream.IntStream;
 
 public class AccountRepository {
     private final List<Account> accounts = new ArrayList<>();
+
+    {
+        accounts.add(
+                new AdminAccount(
+                        new Id<>(1),
+                        AccountName.of("Andrei John", null, "Sumilang").getValue(),
+                        Email.of("andrei_sumilang@dlsu.edu.ph").getValue(),
+                        Password.ofRaw("09273380601").getValue(),
+                        PermissionSet.empty()
+                )
+        );
+    }
 
     public List<Account> getAccounts() {
         return accounts.stream().map(Copyable.class::cast).map(Copyable::copy).map(Account.class::cast).toList();
