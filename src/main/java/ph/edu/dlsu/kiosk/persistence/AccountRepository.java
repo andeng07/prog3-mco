@@ -1,6 +1,5 @@
 package ph.edu.dlsu.kiosk.persistence;
 
-import lombok.Getter;
 import lombok.NonNull;
 import ph.edu.dlsu.kiosk.model.account.Account;
 import ph.edu.dlsu.kiosk.model.common.Email;

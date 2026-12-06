@@ -61,7 +61,7 @@ public class ViewManager {
 
         EateryController controller = loader.getController();
         controller.setViewManager(this);
-        controller.initializePages(account, orderRepository, menuItemRepository, ingredientRepository);
+        controller.initializePages(account, orderRepository, menuItemRepository, ingredientRepository, accountRepository);
 
         stage.setScene(new Scene(root));
         stage.show();

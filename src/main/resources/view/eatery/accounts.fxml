@@ -16,9 +16,6 @@
         <Button fx:id="editAccountButton"
                 text="Edit"
                 onAction="#handleEditAccount"/>
-        <Button fx:id="editPermissionsButton"
-                text="Permissions"
-                onAction="#handleEditPermissions"/>
         <Button fx:id="deactivateAccountButton"
                 text="Deactivate"
                 onAction="#handleDeactivateAccount"/>
@@ -30,7 +27,6 @@
             <TableColumn fx:id="accountEateryIdColumn" text="Eatery ID" prefWidth="100.0"/>
             <TableColumn fx:id="accountNameColumn" text="Name" prefWidth="190.0"/>
             <TableColumn fx:id="accountEmailColumn" text="Email" prefWidth="220.0"/>
-            <TableColumn fx:id="accountPermissionsColumn" text="Permissions" prefWidth="220.0"/>
         </columns>
     </TableView>
 </VBox>

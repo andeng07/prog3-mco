@@ -8,6 +8,7 @@ import javafx.scene.layout.VBox;
 import lombok.Setter;
 import ph.edu.dlsu.kiosk.controller.eatery.*;
 import ph.edu.dlsu.kiosk.model.account.variant.EateryAccount;
+import ph.edu.dlsu.kiosk.persistence.AccountRepository;
 import ph.edu.dlsu.kiosk.persistence.IngredientRepository;
 import ph.edu.dlsu.kiosk.persistence.MenuItemRepository;
 import ph.edu.dlsu.kiosk.persistence.OrderRepository;
@@ -22,19 +23,27 @@ public class EateryController {
     @FXML
     private StackPane contentStackPane;
 
-    @FXML private VBox dashboard;
-    @FXML private VBox orders;
-    @FXML private VBox menu;
-    @FXML private VBox accounts;
-    @FXML private VBox statistics;
-    @FXML private ScrollPane settings;
+    @FXML
+    private VBox dashboard;
+    @FXML
+    private VBox orders;
+    @FXML
+    private VBox menu;
+    @FXML
+    private VBox accounts;
+    @FXML
+    private VBox statistics;
+    @FXML
+    private ScrollPane settings;
 
-    @FXML private DashboardController dashboardController;
-    @FXML private OrdersController ordersController;
-    @FXML private MenuController menuController;
-    @FXML private AccountsController accountsController;
-    @FXML private StatisticsController statisticsController;
-    @FXML private SettingsController settingsController;
+    @FXML
+    private DashboardController dashboardController;
+    @FXML
+    private OrdersController ordersController;
+    @FXML
+    private MenuController menuController;
+    @FXML
+    private AccountsController accountsController;
 
     @FXML
     private void initialize() {
@@ -48,10 +57,11 @@ public class EateryController {
         contentStackPane.getChildren().setAll(page);
     }
 
-    public void initializePages(EateryAccount account, OrderRepository orderRepository, MenuItemRepository menuItemRepository, IngredientRepository ingredientRepository) {
+    public void initializePages(EateryAccount account, OrderRepository orderRepository, MenuItemRepository menuItemRepository, IngredientRepository ingredientRepository, AccountRepository accountRepository) {
         dashboardController.initialize(account, orderRepository);
         ordersController.initialize(account, orderRepository);
         menuController.initialize(account, menuItemRepository, ingredientRepository);
+        accountsController.initialize(account, accountRepository);
     }
 
     @FXML
