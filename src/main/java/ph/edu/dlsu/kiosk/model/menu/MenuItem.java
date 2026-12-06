@@ -20,6 +20,10 @@ public class MenuItem implements Available {
     @Setter(AccessLevel.NONE)
     private @NonNull Status status;
 
+    public MenuItem(MenuItem other) {
+        this(other.id, other.name, other.price, other.ingredientIds, other.status);
+    }
+
     @Override
     public boolean isAvailable() {
         return status == Status.AVAILABLE;

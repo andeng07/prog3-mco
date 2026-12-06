@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ph.edu.dlsu.kiosk.controller.eatery.SettingsController" fitToWidth="true" visible="false">
+    <VBox spacing="20.0">
+        <padding>
+            <Insets top="4.0" right="8.0" bottom="12.0" left="4.0"/>
+        </padding>
+
+        <Label text="Settings" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+        <VBox spacing="10.0" style="-fx-border-color: #dcdcdc; -fx-border-radius: 4; -fx-padding: 14;">
+            <Label text="Eatery Information" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+            <GridPane hgap="12.0" vgap="10.0">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="140.0" prefWidth="160.0"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints/>
+                    <RowConstraints/>
+                    <RowConstraints/>
+                    <RowConstraints/>
+                </rowConstraints>
+
+                <Label text="Eatery ID" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="eateryIdField" editable="false" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Eatery Name" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="eateryNameField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Address" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="eateryAddressField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Contact Number" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="eateryPhoneField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            </GridPane>
+        </VBox>
+
+        <VBox spacing="10.0" style="-fx-border-color: #dcdcdc; -fx-border-radius: 4; -fx-padding: 14;">
+            <Label text="Account Information" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+            <GridPane hgap="12.0" vgap="10.0">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="140.0" prefWidth="160.0"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints/>
+                    <RowConstraints/>
+                    <RowConstraints/>
+                    <RowConstraints/>
+                </rowConstraints>
+
+                <Label text="Account ID" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="accountIdField" editable="false" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Name" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="accountNameField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Email" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="accountEmailField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="New Password" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <PasswordField fx:id="accountPasswordField"
+                               promptText="Leave blank to keep current password"
+                               GridPane.rowIndex="3"
+                               GridPane.columnIndex="1"/>
+            </GridPane>
+        </VBox>
+
+        <HBox spacing="10.0">
+            <Button fx:id="saveSettingsButton"
+                    text="Save Changes"
+                    onAction="#handleSaveSettings"/>
+        </HBox>
+    </VBox>
+</ScrollPane>

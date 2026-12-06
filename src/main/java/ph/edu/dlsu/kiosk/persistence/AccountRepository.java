@@ -13,8 +13,11 @@ import java.util.Optional;
 import java.util.stream.IntStream;
 
 public class AccountRepository {
-    @Getter
     private final List<Account> accounts = new ArrayList<>();
+
+    public List<Account> getAccounts() {
+        return accounts.stream().map(Copyable.class::cast).map(Copyable::copy).map(Account.class::cast).toList();
+    }
 
     public Optional<Account> getAccount(Email email) {
         return accounts.stream()

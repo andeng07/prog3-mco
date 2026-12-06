@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ph.edu.dlsu.kiosk.controller.eatery.StatisticsController" spacing="16.0" visible="false">
+    <Label text="Statistics" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="12.0">
+        <VBox spacing="4.0" HBox.hgrow="ALWAYS"
+              style="-fx-border-color: #dcdcdc; -fx-border-radius: 4; -fx-padding: 12;">
+            <Label text="Daily Gross Sales" style="-fx-font-size: 12px;"/>
+            <Label fx:id="dailyGrossSalesLabel" text="0.00" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+        </VBox>
+        <VBox spacing="4.0" HBox.hgrow="ALWAYS"
+              style="-fx-border-color: #dcdcdc; -fx-border-radius: 4; -fx-padding: 12;">
+            <Label text="Weekly Gross Sales" style="-fx-font-size: 12px;"/>
+            <Label fx:id="weeklyGrossSalesLabel" text="0.00" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+        </VBox>
+        <VBox spacing="4.0" HBox.hgrow="ALWAYS"
+              style="-fx-border-color: #dcdcdc; -fx-border-radius: 4; -fx-padding: 12;">
+            <Label text="Monthly Gross Sales" style="-fx-font-size: 12px;"/>
+            <Label fx:id="monthlyGrossSalesLabel" text="0.00" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+        </VBox>
+        <VBox spacing="4.0" HBox.hgrow="ALWAYS"
+              style="-fx-border-color: #dcdcdc; -fx-border-radius: 4; -fx-padding: 12;">
+            <Label text="Yearly Gross Sales" style="-fx-font-size: 12px;"/>
+            <Label fx:id="yearlyGrossSalesLabel" text="0.00" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="12.0">
+        <VBox spacing="4.0" HBox.hgrow="ALWAYS"
+              style="-fx-border-color: #dcdcdc; -fx-border-radius: 4; -fx-padding: 12;">
+            <Label text="Total Order Count" style="-fx-font-size: 12px;"/>
+            <Label fx:id="totalOrderCountLabel" text="0" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+        </VBox>
+    </HBox>
+
+    <Label text="Best-Selling Menu Items" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+    <TableView fx:id="bestSellingItemsTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="bestSellerIdColumn" text="Item ID" prefWidth="100.0"/>
+            <TableColumn fx:id="bestSellerNameColumn" text="Menu Item" prefWidth="240.0"/>
+            <TableColumn fx:id="bestSellerIngredientsColumn" text="Ingredients" prefWidth="200.0"/>
+            <TableColumn fx:id="bestSellerQuantityColumn" text="Units Sold" prefWidth="130.0"/>
+            <TableColumn fx:id="bestSellerRevenueColumn" text="Revenue" prefWidth="150.0"/>
+        </columns>
+    </TableView>
+</VBox>

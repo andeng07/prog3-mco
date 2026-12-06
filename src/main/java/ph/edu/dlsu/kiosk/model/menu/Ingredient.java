@@ -12,13 +12,17 @@ import ph.edu.dlsu.kiosk.model.eatery.Eatery;
 @Setter
 public class Ingredient implements Available {
     @EqualsAndHashCode.Include
-    private final @NonNull Id<Ingredient, Integer> ingredientId;
+    private final @NonNull Id<Ingredient, Integer> id;
 
     private final @NonNull Id<Eatery, Integer> eateryId;
     private @NonNull Name name;
     private @NonNull Price price;
     @Getter(AccessLevel.NONE) @Setter(AccessLevel.NONE)
     private Status status;
+
+    public Ingredient(Ingredient other) {
+        this(other.id, other.eateryId, other.name, other.price, other.status);
+    }
 
     @Override
     public boolean isAvailable() {

@@ -1,6 +1,5 @@
 package ph.edu.dlsu.kiosk.persistence;
 
-import lombok.Getter;
 import ph.edu.dlsu.kiosk.model.common.Id;
 import ph.edu.dlsu.kiosk.model.eatery.Eatery;
 
@@ -10,8 +9,11 @@ import java.util.Optional;
 import java.util.stream.IntStream;
 
 public class EateryRepository {
-    @Getter
     private final List<Eatery> eateries = new ArrayList<>();
+
+    public List<Eatery> getEateries() {
+        return eateries.stream().map(Eatery::new).toList();
+    }
 
     public Optional<Eatery> getEatery(Id<Eatery, Integer> id) {
         return eateries.stream()

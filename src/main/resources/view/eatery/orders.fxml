@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ph.edu.dlsu.kiosk.controller.eatery.OrdersController" spacing="16.0" visible="false">
+    <HBox alignment="CENTER_LEFT" spacing="12.0">
+        <Label text="Orders" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="viewOrderDetailsButton"
+                text="View Order Lines &amp; History"
+                onAction="#handleViewOrderDetails"/>
+        <ComboBox fx:id="orderStageComboBox"
+                  promptText="Next OrderStage"
+                  prefWidth="170.0"/>
+        <Button fx:id="transitionOrderStageButton"
+                text="Transition Stage"
+                onAction="#handleTransitionOrderStage"/>
+    </HBox>
+
+    <TableView fx:id="ordersTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="orderIdColumn" text="Order ID" prefWidth="110.0"/>
+            <TableColumn fx:id="orderStageColumn" text="Current Stage" prefWidth="160.0"/>
+            <TableColumn fx:id="orderFulfillmentColumn" text="Fulfillment" prefWidth="190.0"/>
+            <TableColumn fx:id="orderLinesCountColumn" text="Lines" prefWidth="90.0"/>
+            <TableColumn fx:id="orderTotalColumn" text="Total Amount" prefWidth="140.0"/>
+            <TableColumn fx:id="orderLastEventColumn" text="Latest Event" prefWidth="220.0"/>
+        </columns>
+    </TableView>
+</VBox>

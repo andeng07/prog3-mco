@@ -2,6 +2,8 @@ package ph.edu.dlsu.kiosk.model.order;
 
 import lombok.*;
 import ph.edu.dlsu.kiosk.model.common.Id;
+import ph.edu.dlsu.kiosk.model.eatery.Eatery;
+import ph.edu.dlsu.kiosk.model.menu.Price;
 
 import java.time.Instant;
 import java.util.*;
@@ -32,9 +34,24 @@ public class Order {
     @EqualsAndHashCode.Include
     private final @NonNull Id<Order, Integer> id;
 
+    private final @NonNull Id<Eatery, Integer> eateryId;
     private final @NonNull Fulfillment fulfillment;
+    @Getter(AccessLevel.NONE)
     private final @NonNull List<OrderLine> orderLines;
+    @Getter(AccessLevel.NONE)
     private final @NonNull List<OrderEvent> history;
+
+    public Order(Order other) {
+        this(other.getId(), other.getEateryId(), other.getFulfillment(), other.getOrderLines(), other.getHistory());
+    }
+
+    public Price getTotalPrice() {
+        return Price.ofCentavos(
+                orderLines.stream()
+                        .mapToLong(it -> it.getUnitPrice().getValue() * it.getQuantity().getValue())
+                        .sum() + fulfillment.getFulfillmentFee().getValue()
+        ).getValue();
+    }
 
     public OrderStage getCurrentStage() {
         return history.getLast().getStage();
@@ -51,5 +68,37 @@ public class Order {
 
         history.add(new OrderEvent(nextStage, Instant.now()));
         return true;
+    }
+
+    public @NonNull List<OrderLine> getOrderLines() {
+        return List.copyOf(orderLines);
+    }
+
+    public @NonNull List<OrderEvent> getHistory() {
+        return new ArrayList<>(history);
+    }
+
+    public Instant getCreatedAt() {
+        return history.getFirst().getOccurredAt();
+    }
+
+    public Optional<Instant> getCompletedAt() {
+        return history.stream()
+                .filter(it -> it.getStage() == OrderStage.COMPLETED)
+                .map(OrderEvent::getOccurredAt)
+                .findFirst();
+    }
+
+    public boolean isActive() {
+        return switch (getCurrentStage()) {
+            case PENDING, CONFIRMED, PREPARING, READY -> true;
+            case COMPLETED, REJECTED, CANCELLED -> false;
+        };
+    }
+
+    public Set<OrderStage> getAvailableTransitions() {
+        return Set.copyOf(
+                TRANSITIONS.getOrDefault(getCurrentStage(), Set.of())
+        );
     }
 }

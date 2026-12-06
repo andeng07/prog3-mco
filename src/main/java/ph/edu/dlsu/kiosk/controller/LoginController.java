@@ -11,12 +11,16 @@ import ph.edu.dlsu.kiosk.model.account.variant.AdminAccount;
 import ph.edu.dlsu.kiosk.model.account.variant.EateryAccount;
 import ph.edu.dlsu.kiosk.model.common.Email;
 import ph.edu.dlsu.kiosk.persistence.AccountRepository;
+import ph.edu.dlsu.kiosk.view.ViewManager;
 
+import java.io.IOException;
 import java.util.Optional;
 
 public class LoginController {
     @Setter
     private AccountRepository accountRepository;
+    @Setter
+    private ViewManager viewManager;
 
     public ComboBox<String> accountTypeComboBox;
     public TextField emailField;
@@ -24,7 +28,7 @@ public class LoginController {
     public Button loginButton;
     public Label statusLabel;
 
-    public void handleLogin(ActionEvent actionEvent) {
+    public void handleLogin(ActionEvent actionEvent) throws IOException {
         clearStatus();
 
         String accountType = accountTypeComboBox.getValue();
@@ -76,7 +80,11 @@ public class LoginController {
             return;
         }
 
-        // Continue authentication...
+        switch (account) {
+            case AdminAccount _ -> System.out.println("To be implemented");
+            case EateryAccount a -> viewManager.showEatery(a);
+            default -> showError("An unexpected error occurred.");
+        }
     }
 
     private boolean matchesAccountType(Account account, String accountType) {
