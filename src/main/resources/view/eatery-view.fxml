@@ -49,8 +49,6 @@
             <fx:include fx:id="orders" source="eatery/orders.fxml"/>
             <fx:include fx:id="menu" source="eatery/menu.fxml"/>
             <fx:include fx:id="accounts" source="eatery/accounts.fxml"/>
-            <fx:include fx:id="statistics" source="eatery/statistics.fxml"/>
-            <fx:include fx:id="settings" source="eatery/settings.fxml"/>
         </StackPane>
     </center>
 </BorderPane>
