@@ -32,6 +32,7 @@ public class Order {
     @EqualsAndHashCode.Include
     private final @NonNull Id<Order, Integer> id;
 
+    private final @NonNull Fulfillment fulfillment;
     private final @NonNull List<OrderLine> orderLines;
     private final @NonNull List<OrderEvent> history;
 
