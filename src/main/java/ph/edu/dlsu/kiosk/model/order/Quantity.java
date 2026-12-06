@@ -13,13 +13,13 @@ public class Quantity {
 
     public static Result<Quantity, Error> of(int value) {
         if (value <= 0)
-            return Result.failure(new Error.InvalidQuantityException());
+            return Result.failure(new Error.InvalidQuantity());
 
         return Result.success(new Quantity(value));
     }
 
     public interface Error {
-        class InvalidQuantityException implements Error {
+        class InvalidQuantity implements Error {
         }
     }
 }
