@@ -19,6 +19,10 @@ public class Eatery {
     private @NonNull PhoneNumber phoneNumber;
     private @NonNull Name location;
 
+    public Eatery(Eatery other) {
+        this(other.id, other.name, other.email, other.status, other.phoneNumber, other.location);
+    }
+
     public boolean isOpen() {
         return status == Status.OPEN;
     }
