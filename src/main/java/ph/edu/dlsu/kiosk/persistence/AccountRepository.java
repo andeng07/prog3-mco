@@ -3,6 +3,7 @@ package ph.edu.dlsu.kiosk.persistence;
 import lombok.Getter;
 import lombok.NonNull;
 import ph.edu.dlsu.kiosk.model.account.Account;
+import ph.edu.dlsu.kiosk.model.common.Email;
 import ph.edu.dlsu.kiosk.model.common.Id;
 import ph.edu.dlsu.kiosk.model.common.Copyable;
 
@@ -14,6 +15,12 @@ import java.util.stream.IntStream;
 public class AccountRepository {
     @Getter
     private final List<Account> accounts = new ArrayList<>();
+
+    public Optional<Account> getAccount(Email email) {
+        return accounts.stream()
+                .filter(it -> it.getEmail().equals(email))
+                .findFirst();
+    }
 
     public <T extends Account & Copyable<T>> Optional<@NonNull T> getAccount(
             Class<T> typeClass,
