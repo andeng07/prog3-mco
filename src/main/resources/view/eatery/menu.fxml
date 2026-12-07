@@ -2,27 +2,36 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="ph.edu.dlsu.kiosk.controller.eatery.MenuController" spacing="16.0" visible="false">
+      fx:controller="ph.edu.dlsu.kiosk.controller.eatery.MenuController"
+      spacing="16.0" visible="false"
+      style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-border-color: #d8e6de; -fx-border-radius: 12; -fx-padding: 20.0; -fx-effect: dropshadow(gaussian, rgba(0, 77, 37, 0.08), 12, 0, 0, 4);">
     <HBox alignment="CENTER_LEFT" spacing="10.0">
-        <Label text="Menu" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+        <Label text="Menu"
+               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #00562b;"/>
         <Region HBox.hgrow="ALWAYS"/>
         <Button fx:id="addMenuItemButton"
                 text="Add"
-                onAction="#handleAddMenuItem"/>
+                onAction="#handleAddMenuItem"
+                style="-fx-background-color: #00703c; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 8 16; -fx-cursor: hand;"/>
         <Button fx:id="editMenuItemButton"
                 text="Edit"
-                onAction="#handleEditMenuItem"/>
-        <Button fx:id="removeMenuItemButton"
-                text="Remove"
-                onAction="#handleRemoveMenuItem"/>
+                onAction="#handleEditMenuItem"
+                style="-fx-background-color: #e6f2ec; -fx-text-fill: #00562b; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 8 16; -fx-cursor: hand;"/>
         <Button fx:id="toggleAvailabilityButton"
                 text="Toggle Availability"
-                onAction="#handleToggleAvailability"/>
+                onAction="#handleToggleAvailability"
+                style="-fx-background-color: #e6f2ec; -fx-text-fill: #00562b; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 8 16; -fx-cursor: hand;"/>
+        <Button fx:id="removeMenuItemButton"
+                text="Remove"
+                onAction="#handleRemoveMenuItem"
+                style="-fx-background-color: #fdecea; -fx-text-fill: #c62828; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 8 16; -fx-cursor: hand;"/>
     </HBox>
 
-    <TableView fx:id="menuTable" VBox.vgrow="ALWAYS">
+    <TableView fx:id="menuTable" VBox.vgrow="ALWAYS"
+               style="-fx-background-color: #ffffff; -fx-border-color: #d8e6de; -fx-border-radius: 10; -fx-background-radius: 10;">
         <columns>
             <TableColumn fx:id="menuIdColumn" text="Item ID" prefWidth="90.0"/>
             <TableColumn fx:id="menuNameColumn" text="Name" prefWidth="200.0"/>

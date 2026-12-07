@@ -1,33 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="ph.edu.dlsu.kiosk.controller.admin.EateriesController"
-      spacing="16.0">
+      spacing="16.0"
+      style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-border-color: #d8e6de; -fx-border-radius: 12; -fx-padding: 20.0; -fx-effect: dropshadow(gaussian, rgba(0, 77, 37, 0.08), 12, 0, 0, 4);">
 
     <HBox alignment="CENTER_LEFT" spacing="10.0">
         <Label text="Eateries"
-               style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #00562b;"/>
 
         <Region HBox.hgrow="ALWAYS"/>
 
         <Button fx:id="addEateryButton"
                 text="Add"
-                onAction="#handleAddEatery"/>
+                onAction="#handleAddEatery"
+                style="-fx-background-color: #00703c; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 8 16; -fx-cursor: hand;"/>
 
         <Button fx:id="editEateryButton"
                 text="Edit"
-                onAction="#handleEditEatery"/>
+                onAction="#handleEditEatery"
+                style="-fx-background-color: #e6f2ec; -fx-text-fill: #00562b; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 8 16; -fx-cursor: hand;"/>
 
         <Button fx:id="deleteEateryButton"
                 text="Delete"
-                onAction="#handleDeleteEatery"/>
+                onAction="#handleDeleteEatery"
+                style="-fx-background-color: #fdecea; -fx-text-fill: #c62828; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 8 16; -fx-cursor: hand;"/>
     </HBox>
 
-    <TableView fx:id="eateriesTable" VBox.vgrow="ALWAYS">
+    <TableView fx:id="eateriesTable" VBox.vgrow="ALWAYS"
+               style="-fx-background-color: #ffffff; -fx-border-color: #d8e6de; -fx-border-radius: 10; -fx-background-radius: 10;">
         <columns>
             <TableColumn fx:id="eateryIdColumn"
                          text="ID" prefWidth="60.0"/>

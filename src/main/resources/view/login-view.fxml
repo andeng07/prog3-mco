@@ -1,60 +1,76 @@
-<?import javafx.scene.layout.StackPane?>
+<?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.layout.VBox?>
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.collections.FXCollections?>
 <?import java.lang.String?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.control.PasswordField?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-<?import javafx.scene.Group?>
-<StackPane prefHeight="520.0" prefWidth="420.0"
+<StackPane prefHeight="540.0" prefWidth="440.0"
+           style="-fx-background-color: linear-gradient(to bottom right, #004d25, #00703c);"
            xmlns="http://javafx.com/javafx/21"
            xmlns:fx="http://javafx.com/fxml/1"
            fx:controller="ph.edu.dlsu.kiosk.controller.LoginController">
-    <Group>
-        <VBox maxWidth="340.0" spacing="14.0">
-            <padding>
-                <Insets top="28.0" right="28.0" bottom="28.0" left="28.0"/>
-            </padding>
 
-            <VBox spacing="4.0">
-                <Label text="Welcome Back"/>
-                <Label text="Sign in to continue to your workspace"/>
-            </VBox>
+    <VBox maxHeight="-Infinity" maxWidth="350.0" prefWidth="350.0" spacing="14.0"
+          style="-fx-background-color: #ffffff; -fx-background-radius: 14;">
+        <padding>
+            <Insets bottom="30.0" left="30.0" right="30.0" top="30.0"/>
+        </padding>
+        <effect>
+            <DropShadow blurType="GAUSSIAN" color="#00000040" offsetY="8.0" radius="20.0"/>
+        </effect>
 
-            <VBox spacing="6.0">
-                <Label text="Account Type"/>
-                <ComboBox fx:id="accountTypeComboBox" maxWidth="Infinity" promptText="Select account type">
-                    <items>
-                        <FXCollections fx:factory="observableArrayList">
-                            <String fx:value="Admin"/>
-                            <String fx:value="Eatery"/>
-                        </FXCollections>
-                    </items>
-                </ComboBox>
-            </VBox>
-
-            <VBox spacing="6.0">
-                <Label text="Email"/>
-                <TextField fx:id="emailField" promptText="Enter your email"/>
-            </VBox>
-
-            <VBox>
-                <Label text="Password"/>
-                <PasswordField fx:id="passwordField" promptText="Enter your password"/>
-            </VBox>
-
-            <Button fx:id="loginButton" maxWidth="Infinity" onAction="#handleLogin" text="Sign In">
-                <VBox.margin>
-                    <Insets top="6.0"/>
-                </VBox.margin>
-            </Button>
-
-            <Label fx:id="statusLabel" wrapText="true"/>
+        <VBox spacing="4.0">
+            <Label style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #00562b;"
+                   text="Welcome Back"/>
+            <Label style="-fx-font-size: 13px; -fx-text-fill: #5a6e63;"
+                   text="Sign in to continue to your workspace"/>
         </VBox>
-    </Group>
+
+        <VBox spacing="6.0">
+            <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1e3529;"
+                   text="Account Type"/>
+            <ComboBox fx:id="accountTypeComboBox" maxWidth="Infinity" promptText="Select account type"
+                      style="-fx-background-color: #f4f9f6; -fx-border-color: #c2dcd0; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 3 6;">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Admin"/>
+                        <String fx:value="Eatery"/>
+                    </FXCollections>
+                </items>
+            </ComboBox>
+        </VBox>
+
+        <VBox spacing="6.0">
+            <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1e3529;"
+                   text="Email"/>
+            <TextField fx:id="emailField" promptText="Enter your email"
+                       style="-fx-background-color: #f4f9f6; -fx-border-color: #c2dcd0; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 9 12; -fx-font-size: 13px;"/>
+        </VBox>
+
+        <VBox spacing="6.0">
+            <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1e3529;"
+                   text="Password"/>
+            <PasswordField fx:id="passwordField" promptText="Enter your password"
+                           style="-fx-background-color: #f4f9f6; -fx-border-color: #c2dcd0; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 9 12; -fx-font-size: 13px;"/>
+        </VBox>
+
+        <Button fx:id="loginButton" maxWidth="Infinity" onAction="#handleLogin"
+                style="-fx-background-color: #00703c; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 8; -fx-padding: 11 0; -fx-cursor: hand;"
+                text="Sign In">
+            <VBox.margin>
+                <Insets top="8.0"/>
+            </VBox.margin>
+        </Button>
+
+        <Label fx:id="statusLabel" alignment="CENTER" maxWidth="Infinity"
+               style="-fx-text-fill: #d32f2f; -fx-font-size: 12px;" wrapText="true"/>
+    </VBox>
 </StackPane>

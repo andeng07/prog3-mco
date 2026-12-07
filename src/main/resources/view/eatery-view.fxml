@@ -7,41 +7,51 @@
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="ph.edu.dlsu.kiosk.controller.EateryController"
-            prefWidth="1100.0" prefHeight="700.0">
+            prefWidth="1100.0" prefHeight="700.0"
+            style="-fx-background-color: #f4f9f6; -fx-font-family: 'System', 'Segoe UI', sans-serif;">
     <left>
         <VBox fx:id="sidebarPane" prefWidth="220.0" minWidth="220.0" maxWidth="220.0"
-              spacing="8.0"
-              style="-fx-border-color: transparent #dcdcdc transparent transparent; -fx-border-width: 0 1 0 0;">
+              spacing="6.0"
+              style="-fx-background-color: linear-gradient(to bottom, #004d25, #006837); -fx-border-color: transparent #003b1c transparent transparent; -fx-border-width: 0 1 0 0;">
             <padding>
-                <Insets top="20.0" right="12.0" bottom="20.0" left="12.0"/>
+                <Insets top="22.0" right="14.0" bottom="22.0" left="14.0"/>
             </padding>
             <Label fx:id="eateryTitleLabel" text="Eatery Management" wrapText="true"
-                   style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
-            <Separator/>
-            <Label text="General" style="-fx-font-size: 11px; -fx-font-weight: bold;"/>
-            <Button fx:id="dashboardNavButton" text="Dashboard" maxWidth="Infinity" onAction="#handleShowDashboard"/>
-            <Button fx:id="ordersNavButton" text="Orders" maxWidth="Infinity" onAction="#handleShowOrders"/>
-            <Label text="Management" style="-fx-font-size: 11px; -fx-font-weight: bold;">
+                   style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #ffffff;"/>
+            <Separator style="-fx-opacity: 0.25;"/>
+            <Label text="GENERAL"
+                   style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #a7d7be; -fx-padding: 2 6 2 6;"/>
+            <Button fx:id="dashboardNavButton" text="Dashboard" maxWidth="Infinity" onAction="#handleShowDashboard"
+                    style="-fx-background-color: transparent; -fx-text-fill: #e8f5ee; -fx-alignment: CENTER_LEFT; -fx-padding: 9 12; -fx-background-radius: 8; -fx-font-size: 13px; -fx-cursor: hand;"/>
+            <Button fx:id="ordersNavButton" text="Orders" maxWidth="Infinity" onAction="#handleShowOrders"
+                    style="-fx-background-color: transparent; -fx-text-fill: #e8f5ee; -fx-alignment: CENTER_LEFT; -fx-padding: 9 12; -fx-background-radius: 8; -fx-font-size: 13px; -fx-cursor: hand;"/>
+            <Label text="MANAGEMENT"
+                   style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #a7d7be; -fx-padding: 2 6 2 6;">
                 <VBox.margin>
-                    <Insets top="8.0"/>
+                    <Insets top="10.0"/>
                 </VBox.margin>
             </Label>
-            <Button fx:id="menuNavButton" text="Menu" maxWidth="Infinity" onAction="#handleShowMenu"/>
-            <Button fx:id="accountsNavButton" text="Accounts" maxWidth="Infinity" onAction="#handleShowAccounts"/>
-            <Label text="Other" style="-fx-font-size: 11px; -fx-font-weight: bold;">
+            <Button fx:id="menuNavButton" text="Menu" maxWidth="Infinity" onAction="#handleShowMenu"
+                    style="-fx-background-color: transparent; -fx-text-fill: #e8f5ee; -fx-alignment: CENTER_LEFT; -fx-padding: 9 12; -fx-background-radius: 8; -fx-font-size: 13px; -fx-cursor: hand;"/>
+            <Button fx:id="accountsNavButton" text="Accounts" maxWidth="Infinity" onAction="#handleShowAccounts"
+                    style="-fx-background-color: transparent; -fx-text-fill: #e8f5ee; -fx-alignment: CENTER_LEFT; -fx-padding: 9 12; -fx-background-radius: 8; -fx-font-size: 13px; -fx-cursor: hand;"/>
+            <Label text="OTHER"
+                   style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #a7d7be; -fx-padding: 2 6 2 6;">
                 <VBox.margin>
-                    <Insets top="8.0"/>
+                    <Insets top="10.0"/>
                 </VBox.margin>
             </Label>
             <Region VBox.vgrow="ALWAYS"/>
-            <Separator/>
-            <Button fx:id="signOutButton" text="Sign Out" maxWidth="Infinity" onAction="#handleSignOut"/>
+            <Separator style="-fx-opacity: 0.25;"/>
+            <Button fx:id="signOutButton" text="Sign Out" maxWidth="Infinity" onAction="#handleSignOut"
+                    style="-fx-background-color: rgba(255, 255, 255, 0.12); -fx-text-fill: #ffffff; -fx-alignment: CENTER; -fx-padding: 9 12; -fx-background-radius: 8; -fx-font-size: 13px; -fx-cursor: hand;"/>
         </VBox>
     </left>
     <center>
-        <StackPane fx:id="contentStackPane">
+        <StackPane fx:id="contentStackPane"
+                   style="-fx-background-color: #f4f9f6;">
             <padding>
-                <Insets top="20.0" right="24.0" bottom="20.0" left="24.0"/>
+                <Insets top="22.0" right="26.0" bottom="22.0" left="26.0"/>
             </padding>
             <fx:include fx:id="dashboard" source="eatery/dashboard.fxml"/>
             <fx:include fx:id="orders" source="eatery/orders.fxml"/>
