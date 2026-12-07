@@ -12,8 +12,8 @@ import java.util.List;
 
 public class Main extends Application {
     static void main(String[] args) throws Exception {
-        List<Class<?>> classes = ClassResolver.fromClasspath();
-        classes.forEach(UMLFormatter::print);
+//        List<Class<?>> classes = ClassResolver.fromClasspath();
+//        classes.forEach(UMLFormatter::print);
         launch(args);
     }
 
