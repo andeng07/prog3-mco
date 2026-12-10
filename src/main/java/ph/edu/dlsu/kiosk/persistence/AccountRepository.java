@@ -15,7 +15,20 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.IntStream;
 
+import java.sql.Connection; //Makes the connection to the database
+import java.sql.DriverManager; //uyses the getconnection function to pick specifically which connection
+import java.sql.SQLException; //mandatory exception because java
+import java.sql.Statement; //where the queries and commands come from
+import java.sql.ResultSet; //returns the rows
+
 public class AccountRepository {
+
+    private Connection connection;
+
+    public AccountRepository(Connection connection){
+        this.connection = connection;
+    }
+
     private final List<Account> accounts = new ArrayList<>();
 
     {
@@ -73,4 +86,13 @@ public class AccountRepository {
         return accounts.stream()
                 .anyMatch(account -> account.getId().equals(id));
     }
+
+
+
+
+
+
+
+
+
 }

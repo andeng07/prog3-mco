@@ -3,12 +3,20 @@ package ph.edu.dlsu.kiosk.persistence;
 import ph.edu.dlsu.kiosk.model.common.Id;
 import ph.edu.dlsu.kiosk.model.order.Order;
 
+import java.sql.Connection;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.IntStream;
 
 public class OrderRepository {
+
+    private Connection connection;
+
+    public OrderRepository(Connection connection){
+        this.connection = connection;
+    }
+
     private final List<Order> orders = new ArrayList<>();
 
     public List<Order> getOrders() {

@@ -3,12 +3,20 @@ package ph.edu.dlsu.kiosk.persistence;
 import ph.edu.dlsu.kiosk.model.common.Id;
 import ph.edu.dlsu.kiosk.model.menu.Ingredient;
 
+import java.sql.Connection;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.IntStream;
 
 public class IngredientRepository {
+
+    private Connection connection;
+
+    public IngredientRepository(Connection connection){
+        this.connection = connection;
+    }
+
     private final List<Ingredient> ingredients = new ArrayList<>();
 
     public List<Ingredient> getIngredients() {

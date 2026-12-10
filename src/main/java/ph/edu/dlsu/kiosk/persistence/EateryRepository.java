@@ -6,12 +6,19 @@ import ph.edu.dlsu.kiosk.model.common.Name;
 import ph.edu.dlsu.kiosk.model.eatery.Eatery;
 import ph.edu.dlsu.kiosk.model.eatery.PhoneNumber;
 
+import java.sql.Connection;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.IntStream;
 
 public class EateryRepository {
+
+    private Connection connection;
+
+    public EateryRepository(Connection connection){
+        this.connection = connection;
+    }
     private final List<Eatery> eateries = new ArrayList<>();
 
     {
