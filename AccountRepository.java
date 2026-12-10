@@ -105,6 +105,22 @@ public class AccountRepository {
     /// /////
 
 
+    public boolean existsDatabase(Account account){
+
+        Integer accountId = account.getId().getValue();
+        String query = "select id from account where id = ?";
+        try(PreparedStatement statement = connection.prepareStatement(query)){
+            statement.setInt(1,accountId);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                return resultSet.next();
+            }
+
+        }catch(SQLException e){
+            e.printStackTrace();
+            return false;
+        }
+    }
 
 
 
@@ -273,7 +289,34 @@ public class AccountRepository {
 
     }
 
+    //i just use this to test
 
+
+
+
+//    public static void main(String[] args) {
+//        String url = "jdbc:mysql://localhost:3306/kiosk";
+//        String user = "root";
+//        String password = "12537276";
+//
+//        try (Connection conn = DriverManager.getConnection(url, user, password)) {
+//            AccountRepository repo = new AccountRepository(conn);
+//
+//
+////            Account sampleAccount = repo.getAccounts().getFirst();
+////
+////            boolean saved = repo.saveDatabase(sampleAccount);
+////            System.out.println("Saved to DB: " + saved);
+//
+//
+//            Id<Account,Integer> id = new Id<>(1);
+//           boolean deleted = repo.deleteDatabase(id);
+//           System.out.println("Deleted to DB: " + deleted);
+//
+//        } catch (SQLException e) {
+//            e.printStackTrace();
+//        }
+//    }
 
 
 
