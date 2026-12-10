@@ -93,10 +93,7 @@ public class EateryRepository {
         String location = eatery.getLocation().getValue();
 
         String query =
-                "insert into eatery (id, name, email, contact_number, status, location) VALUES(?, ?, ?, ?, ?, ?)" +
-                        "ON DUPLICATE KEY UPDATE name = VALUES(name), email = VALUES(email),\n" +
-                        "    contact_number = VALUES(contact_number), status = VALUES(status), " +
-                        "location = VALUES(location)";
+                "insert into eatery (id, name, email, contact_number, status, location) VALUES(?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE name = VALUES(name), email = VALUES(email), contact_number = VALUES(contact_number), status = VALUES(status),location = VALUES(location)";
 
         try(PreparedStatement statement = connection.prepareStatement(query)){
             statement.setInt(1, id);
@@ -112,12 +109,6 @@ public class EateryRepository {
             e.printStackTrace();
             return false;
         }
-
-
-
-
-
-
 
 
     }
