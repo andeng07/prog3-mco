@@ -23,6 +23,7 @@ import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.UUID;
 
 public class DashboardController {
     @FXML private Label todayTotalOrdersLabel;
@@ -45,17 +46,10 @@ public class DashboardController {
         this.orderRepository = orderRepository;
 
         configureRecentOrdersTable();
-        populateSampleData();
         refresh();
     }
 
     private void configureRecentOrdersTable() {
-        recentOrderIdColumn.setCellValueFactory(cell ->
-                new SimpleIntegerProperty(
-                        cell.getValue().getId().getValue()
-                ).asObject()
-        );
-
         recentOrderStageColumn.setCellValueFactory(cell ->
                 new SimpleObjectProperty<>(
                         cell.getValue().getCurrentStage()
@@ -91,7 +85,7 @@ public class DashboardController {
 
                         setText(empty || price == null
                                 ? null
-                                : String.format("₱%.2f", price.getValue() / 100.0)
+                                : String.format("₱%.2f", price.getCentavos() / 100.0)
                         );
                     }
                 }
@@ -126,7 +120,7 @@ public class DashboardController {
 
         long grossSales = completedToday.stream()
                 .peek(IO::println)
-                .mapToLong(order -> order.getTotalPrice().getValue())
+                .mapToLong(order -> order.getTotalPrice().getCentavos())
                 .peek(IO::println)
                 .sum();
 
@@ -141,133 +135,5 @@ public class DashboardController {
                 .toList();
 
         recentOrdersTable.getItems().setAll(recentOrders);
-    }
-
-    private void populateSampleData() {
-        Id<Eatery, Integer> eateryId = account.getEateryId();
-
-        // Avoid adding duplicate sample data.
-        boolean hasOrders = orderRepository.getOrders().stream()
-                .anyMatch(order -> order.getEateryId().equals(eateryId));
-
-        if (hasOrders) return;
-
-        LocalDate today = LocalDate.now();
-        LocalDate yesterday = today.minusDays(1);
-        LocalDate twoDaysAgo = today.minusDays(2);
-
-        List<Order> samples = List.of(
-                // Today's orders
-                createSampleOrder(1, eateryId, new PickupFulfillment(),
-                        OrderStage.PENDING, today, 10, 15),
-
-                createSampleOrder(2, eateryId, new DeliveryFulfillment(),
-                        OrderStage.PREPARING, today, 10, 30),
-
-                createSampleOrder(3, eateryId, new DeliveryFulfillment(),
-                        OrderStage.COMPLETED, today, 9, 0),
-
-                createSampleOrder(4, eateryId, new PickupFulfillment(),
-                        OrderStage.REJECTED, today, 8, 30),
-
-                createSampleOrder(5, eateryId, new PickupFulfillment(),
-                        OrderStage.COMPLETED, today, 11, 0),
-
-                // Yesterday's orders
-                createSampleOrder(6, eateryId, new DeliveryFulfillment(),
-                        OrderStage.CONFIRMED, yesterday, 14, 20),
-
-                createSampleOrder(7, eateryId, new DeliveryFulfillment(),
-                        OrderStage.CANCELLED, yesterday, 12, 45),
-
-                // Older order
-                createSampleOrder(8, eateryId, new PickupFulfillment(),
-                        OrderStage.READY, twoDaysAgo, 16, 10)
-        );
-
-        samples.forEach(orderRepository::save);
-    }
-
-    private Order createSampleOrder(
-            int orderId,
-            Id<Eatery, Integer> eateryId,
-            Fulfillment fulfillment,
-            OrderStage finalStage,
-            LocalDate date,
-            int hour,
-            int minute
-    ) {
-        Instant createdAt = date.atTime(hour, minute)
-                .atZone(ZoneId.systemDefault())
-                .toInstant();
-
-        List<OrderLine> lines = List.of(
-                new OrderLine(
-                        new Id<>(101),
-                        Name.of("Chicken Inasal").getValue(),
-                        Price.ofCentavos(12500).getValue(),
-                        Quantity.of(2).getValue()
-                ),
-                new OrderLine(
-                        new Id<>(102),
-                        Name.of("Iced Tea").getValue(),
-                        Price.ofCentavos(3500).getValue(),
-                        Quantity.of(1).getValue()
-                )
-        );
-
-        List<OrderStage> stages = switch (finalStage) {
-            case PENDING -> List.of(
-                    OrderStage.PENDING
-            );
-            case CONFIRMED -> List.of(
-                    OrderStage.PENDING,
-                    OrderStage.CONFIRMED
-            );
-            case PREPARING -> List.of(
-                    OrderStage.PENDING,
-                    OrderStage.CONFIRMED,
-                    OrderStage.PREPARING
-            );
-            case READY -> List.of(
-                    OrderStage.PENDING,
-                    OrderStage.CONFIRMED,
-                    OrderStage.PREPARING,
-                    OrderStage.READY
-            );
-            case COMPLETED -> List.of(
-                    OrderStage.PENDING,
-                    OrderStage.CONFIRMED,
-                    OrderStage.PREPARING,
-                    OrderStage.READY,
-                    OrderStage.COMPLETED
-            );
-            case REJECTED -> List.of(
-                    OrderStage.PENDING,
-                    OrderStage.REJECTED
-            );
-            case CANCELLED -> List.of(
-                    OrderStage.PENDING,
-                    OrderStage.CONFIRMED,
-                    OrderStage.CANCELLED
-            );
-        };
-
-        List<OrderEvent> history = new ArrayList<>();
-
-        for (int i = 0; i < stages.size(); i++) {
-            history.add(new OrderEvent(
-                    stages.get(i),
-                    createdAt.plus(Duration.ofMinutes(i * 5L))
-            ));
-        }
-
-        return new Order(
-                new Id<>(orderId),
-                eateryId,
-                fulfillment,
-                lines,
-                history
-        );
     }
 }

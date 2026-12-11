@@ -2,6 +2,8 @@ package ph.edu.dlsu.kiosk;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
+import ph.edu.dlsu.kiosk.model.account.Account;
+import ph.edu.dlsu.kiosk.model.account.Password;
 import ph.edu.dlsu.kiosk.persistence.*;
 //import ph.edu.dlsu.kiosk.utility.uml.ClassResolver;
 //import ph.edu.dlsu.kiosk.utility.uml.UMLFormatter;
@@ -20,22 +22,19 @@ import java.sql.ResultSet; //returns the rows
 
 public class Main extends Application {
     static void main(String[] args) throws Exception {
-//        List<Class<?>> classes = ClassResolver.fromClasspath();
-//        classes.forEach(UMLFormatter::print);
         launch(args);
     }
 
     @Override
     public void start(Stage primaryStage) throws IOException {
-
-        //The following are my SQL Databases' hard values. Do not touch this... I think?
         String url = "jdbc:mysql://127.0.0.1:3306/kiosk";
         String databaseName = "root";
-        String password = "12537276";
+        String password = "andrei_sumilang";
 
-        try{
+        System.out.println(Password.ofRaw("andrei_sumilang"));
 
-            Connection connection = DriverManager.getConnection(url,databaseName,password);
+        try {
+            Connection connection = DriverManager.getConnection(url, databaseName, password);
             AccountRepository accountRepository = new AccountRepository(connection);
             OrderRepository orderRepository = new OrderRepository(connection);
             MenuItemRepository menuItemRepository = new MenuItemRepository(connection);
@@ -43,21 +42,19 @@ public class Main extends Application {
             EateryRepository eateryRepository = new EateryRepository(connection);
 
 
+            ViewManager viewManager = new ViewManager(primaryStage, accountRepository, orderRepository, menuItemRepository, ingredientRepository, eateryRepository);
+
+            viewManager.showLogin();
+
+            primaryStage.setMinWidth(400.0);
+            primaryStage.setMinHeight(400.0);
+            primaryStage.setTitle("Kiosk Login");
+            primaryStage.setResizable(true);
+            primaryStage.setMaximized(true);
+            primaryStage.show();
 
 
-        ViewManager viewManager = new ViewManager(primaryStage, accountRepository, orderRepository, menuItemRepository, ingredientRepository, eateryRepository);
-
-        viewManager.showLogin();
-
-        primaryStage.setMinWidth(400.0);
-        primaryStage.setMinHeight(400.0);
-        primaryStage.setTitle("Kiosk Login");
-        primaryStage.setResizable(true);
-        primaryStage.setMaximized(true);
-        primaryStage.show();
-
-
-        }catch (SQLException e){
+        } catch (SQLException e) {
             e.printStackTrace();
         }
     }

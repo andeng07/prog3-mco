@@ -6,7 +6,7 @@ import ph.edu.dlsu.kiosk.model.common.Id;
 import ph.edu.dlsu.kiosk.model.common.Name;
 import ph.edu.dlsu.kiosk.model.eatery.Eatery;
 
-import java.util.List;
+import java.util.UUID;
 
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @AllArgsConstructor
@@ -14,9 +14,9 @@ import java.util.List;
 @Setter
 public class MenuItem implements Available {
     @EqualsAndHashCode.Include
-    private final @NonNull Id<MenuItem, Integer> id;
+    private final @NonNull Id<MenuItem, UUID> id;
 
-    private final @NonNull Id<Eatery, Integer> eateryId;
+    private final @NonNull Id<Eatery, UUID> eateryId;
     private @NonNull Name name;
     private @NonNull Price price;
     @Getter(AccessLevel.NONE)

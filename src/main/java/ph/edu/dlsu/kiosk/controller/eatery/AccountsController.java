@@ -16,6 +16,7 @@ import ph.edu.dlsu.kiosk.model.common.Name;
 import ph.edu.dlsu.kiosk.persistence.AccountRepository;
 
 import java.util.Optional;
+import java.util.UUID;
 
 public class AccountsController {
     @FXML private Button addAccountButton;
@@ -36,18 +37,6 @@ public class AccountsController {
 
     @FXML
     private void initialize() {
-        accountIdColumn.setCellValueFactory(
-                cell -> new javafx.beans.property.SimpleObjectProperty<>(
-                        cell.getValue().getId().getValue()
-                )
-        );
-
-        accountEateryIdColumn.setCellValueFactory(
-                cell -> new javafx.beans.property.SimpleObjectProperty<>(
-                        cell.getValue().getEateryId().getValue()
-                )
-        );
-
         accountNameColumn.setCellValueFactory(
                 cell -> new javafx.beans.property.SimpleStringProperty(
                         formatName(cell.getValue().getName())
@@ -130,13 +119,10 @@ public class AccountsController {
         Password password = parsePassword(passwordInput.get());
         if (password == null) return;
 
-        int nextId = accountRepository.getAccounts().stream()
-                .mapToInt(it -> it.getId().getValue())
-                .max()
-                .orElse(0) + 1;
+        UUID nextId = UUID.randomUUID();
 
         EateryAccount newAccount = new EateryAccount(
-                new Id<Account, Integer>(nextId),
+                new Id<>(nextId),
                 currentAccount.getEateryId(),
                 name,
                 email,

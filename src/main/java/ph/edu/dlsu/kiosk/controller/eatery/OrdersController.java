@@ -111,7 +111,7 @@ public class OrdersController {
 
                         setText(empty || price == null
                                 ? null
-                                : String.format("₱%.2f", price.getValue() / 100.0)
+                                : String.format("₱%.2f", price.getCentavos() / 100.0)
                         );
                     }
                 }
@@ -191,12 +191,12 @@ public class OrdersController {
                         .append(" x ")
                         .append(line.getQuantity().getValue())
                         .append(" @ ")
-                        .append(line.getUnitPrice().getValue() / 100.0)
+                        .append(line.getUnitPrice().getCentavos() / 100.0)
                         .append("\n")
         );
 
         details.append("\nTotal: ")
-                .append(order.getTotalPrice().getValue() / 100.0);
+                .append(order.getTotalPrice().getCentavos() / 100.0);
 
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Order Details");

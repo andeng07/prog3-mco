@@ -15,9 +15,8 @@ import ph.edu.dlsu.kiosk.persistence.MenuItemRepository;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 public class MenuController {
     @FXML private Button addMenuItemButton;
@@ -106,14 +105,7 @@ public class MenuController {
 
 
     private String formatPrice(Price price) {
-        return String.format("₱%.2f", price.getValue() / 100.0);
-    }
-
-    private int getNextId() {
-        return menuItemRepository.getMenuItems().stream()
-                .mapToInt(item -> item.getId().getValue())
-                .max()
-                .orElse(0) + 1;
+        return String.format("₱%.2f", price.getCentavos() / 100.0);
     }
 
     private void showError(String title, String message) {
@@ -196,63 +188,6 @@ public class MenuController {
         }
     }
 
-    private Optional<List<Id<Ingredient, Integer>>> parseIngredients(
-            String input
-    ) {
-        List<Id<Ingredient, Integer>> ingredientIds = new ArrayList<>();
-
-        if (input.isBlank()) {
-            return Optional.of(ingredientIds);
-        }
-
-        try {
-            for (String token : input.split(",")) {
-                int id = Integer.parseInt(token.trim());
-                Id<Ingredient, Integer> ingredientId = new Id<>(id);
-
-                Optional<Ingredient> ingredient =
-                        ingredientRepository.getIngredient(ingredientId);
-
-                if (ingredient.isEmpty()) {
-                    showError(
-                            "Invalid Ingredient",
-                            "Ingredient ID " + id + " does not exist."
-                    );
-                    return Optional.empty();
-                }
-
-                if (!ingredient.get().getEateryId()
-                        .equals(account.getEateryId())) {
-                    showError(
-                            "Invalid Ingredient",
-                            "Ingredient ID " + id
-                                    + " does not belong to your eatery."
-                    );
-                    return Optional.empty();
-                }
-
-                if (ingredientIds.contains(ingredientId)) {
-                    showError(
-                            "Invalid Ingredients",
-                            "Duplicate ingredient ID: " + id
-                    );
-                    return Optional.empty();
-                }
-
-                ingredientIds.add(ingredientId);
-            }
-
-            return Optional.of(ingredientIds);
-
-        } catch (NumberFormatException e) {
-            showError(
-                    "Invalid Ingredients",
-                    "Enter ingredient IDs separated by commas."
-            );
-            return Optional.empty();
-        }
-    }
-
     @FXML
     private void handleAddMenuItem() {
         Optional<String> nameInput = showInputDialog(
@@ -281,7 +216,7 @@ public class MenuController {
 
 
         MenuItem item = new MenuItem(
-                new Id<>(getNextId()),
+                new Id<>(UUID.randomUUID()),
                 account.getEateryId(),
                 name.get(),
                 price.get(),
@@ -317,7 +252,7 @@ public class MenuController {
                 "Edit Menu Item",
                 "Edit Menu Item Price",
                 "Price (₱):",
-                String.format("%.2f", selected.getPrice().getValue() / 100.0)
+                String.format("%.2f", selected.getPrice().getCentavos() / 100.0)
         );
 
         if (priceInput.isEmpty()) return;

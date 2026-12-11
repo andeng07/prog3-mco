@@ -11,13 +11,15 @@ import ph.edu.dlsu.kiosk.model.account.permission.PermissionSet;
 import ph.edu.dlsu.kiosk.model.common.Id;
 import ph.edu.dlsu.kiosk.model.common.Copyable;
 
+import java.util.UUID;
+
 public class AdminAccount extends Account implements Copyable<AdminAccount> {
     @Getter
     @Setter
     private @NonNull PermissionSet<AdminPermission> permissions;
 
     public AdminAccount(
-            @NonNull Id<Account, Integer> id,
+            @NonNull Id<Account, UUID> id,
             @NonNull AccountName name,
             @NonNull Email email,
             @NonNull Password password,
