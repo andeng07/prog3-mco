@@ -6,7 +6,7 @@ import ph.edu.dlsu.kiosk.model.common.Id;
 import ph.edu.dlsu.kiosk.model.common.Name;
 import ph.edu.dlsu.kiosk.model.eatery.Eatery;
 
-import java.util.List;
+import java.util.UUID;
 
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @AllArgsConstructor
@@ -14,17 +14,37 @@ import java.util.List;
 @Setter
 public class MenuItem implements Available {
     @EqualsAndHashCode.Include
-    private final @NonNull Id<MenuItem, Integer> id;
+    private final @NonNull Id<MenuItem, UUID> id;
 
-    private final @NonNull Id<Eatery, Integer> eateryId;
+    private final @NonNull Id<Eatery, UUID> eateryId;
     private @NonNull Name name;
+    private String description;
+    private @NonNull Category category;
     private @NonNull Price price;
+    private int discountPercent;
     @Getter(AccessLevel.NONE)
     @Setter(AccessLevel.NONE)
     private @NonNull Status status;
 
     public MenuItem(MenuItem other) {
-        this(other.id, other.eateryId, other.name, other.price, other.status);
+        this(other.id, other.eateryId, other.name, other.description, other.category,
+                other.price, other.discountPercent, other.status);
+    }
+
+    public void setDiscountPercent(int discountPercent) {
+        if (discountPercent < 0 || discountPercent > 100) {
+            throw new IllegalArgumentException("Discount must be between 0 and 100");
+        }
+        this.discountPercent = discountPercent;
+    }
+
+    public boolean hasDiscount() {
+        return discountPercent > 0;
+    }
+
+    public Price getDiscountedPrice() {
+        long discounted = Math.round(price.getCentavos() * (100 - discountPercent) / 100.0);
+        return Price.ofCentavos(discounted).getValue();
     }
 
     @Override
