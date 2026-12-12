@@ -34,9 +34,11 @@
                style="-fx-background-color: #ffffff; -fx-border-color: #d8e6de; -fx-border-radius: 10; -fx-background-radius: 10;">
         <columns>
             <TableColumn fx:id="menuIdColumn" text="Item ID" prefWidth="90.0"/>
-            <TableColumn fx:id="menuNameColumn" text="Name" prefWidth="200.0"/>
-            <TableColumn fx:id="menuPriceColumn" text="Price" prefWidth="130.0"/>
-            <TableColumn fx:id="menuStatusColumn" text="Status" prefWidth="130.0"/>
+            <TableColumn fx:id="menuNameColumn" text="Name" prefWidth="190.0"/>
+            <TableColumn fx:id="menuCategoryColumn" text="Category" prefWidth="120.0"/>
+            <TableColumn fx:id="menuPriceColumn" text="Base Price" prefWidth="110.0"/>
+            <TableColumn fx:id="menuDiscountColumn" text="Discount" prefWidth="90.0"/>
+            <TableColumn fx:id="menuStatusColumn" text="Status" prefWidth="120.0"/>
         </columns>
     </TableView>
 </VBox>

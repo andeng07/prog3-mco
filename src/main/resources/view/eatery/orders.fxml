@@ -30,6 +30,7 @@
                style="-fx-background-color: #ffffff; -fx-border-color: #d8e6de; -fx-border-radius: 10; -fx-background-radius: 10;">
         <columns>
             <TableColumn fx:id="orderIdColumn" text="Order ID" prefWidth="110.0"/>
+            <TableColumn fx:id="orderCustomerColumn" text="Customer" prefWidth="150.0"/>
             <TableColumn fx:id="orderStageColumn" text="Current Stage" prefWidth="160.0"/>
             <TableColumn fx:id="orderFulfillmentColumn" text="Fulfillment" prefWidth="190.0"/>
             <TableColumn fx:id="orderLinesCountColumn" text="Lines" prefWidth="90.0"/>
