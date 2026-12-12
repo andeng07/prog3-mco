@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane prefHeight="720.0" prefWidth="1100.0"
+           style="-fx-background-color: linear-gradient(to bottom right, #003b1c, #00703c);"
+           xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="ph.edu.dlsu.kiosk.controller.LandingController">
+
+    <VBox alignment="CENTER" spacing="30.0" maxWidth="900.0">
+        <padding>
+            <Insets bottom="40.0" left="30.0" right="30.0" top="40.0"/>
+        </padding>
+
+        <VBox alignment="CENTER" spacing="8.0">
+            <Label text="Stationary Eatery"
+                   style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #ffffff;"/>
+            <Label text="Fresh meals, simple ordering, and effortless eatery management."
+                   style="-fx-font-size: 15px; -fx-text-fill: #cdebd9;"
+                   wrapText="true"/>
+        </VBox>
+
+        <HBox alignment="CENTER" spacing="24.0">
+            <VBox alignment="TOP_CENTER" spacing="14.0"
+                  prefWidth="330.0" prefHeight="320.0"
+                  style="-fx-background-color: #ffffff; -fx-background-radius: 16; -fx-padding: 28; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.22), 24, 0, 0, 10);">
+                <Label text="1"
+                       minWidth="64.0" minHeight="64.0" maxWidth="64.0" maxHeight="64.0"
+                       style="-fx-background-color: #e6f2ec; -fx-background-radius: 32; -fx-text-fill: #00562b; -fx-font-size: 24px; -fx-font-weight: bold; -fx-alignment: center;"/>
+
+                <Label text="Order at the Kiosk"
+                       style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #00562b;"/>
+
+                <Label text="Browse the menu, build your cart, and place an order in a few taps. No account needed."
+                       wrapText="true"
+                       style="-fx-font-size: 13px; -fx-text-fill: #5a6e63; -fx-text-alignment: center;"/>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <Button text="Start Ordering"
+                        maxWidth="Infinity"
+                        onAction="#handleKiosk"
+                        style="-fx-background-color: #00703c; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 9; -fx-padding: 12 0; -fx-cursor: hand;"/>
+            </VBox>
+
+            <VBox alignment="TOP_CENTER" spacing="14.0"
+                  prefWidth="330.0" prefHeight="320.0"
+                  style="-fx-background-color: #ffffff; -fx-background-radius: 16; -fx-padding: 28; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.22), 24, 0, 0, 10);">
+                <Label text="2"
+                       minWidth="64.0" minHeight="64.0" maxWidth="64.0" maxHeight="64.0"
+                       style="-fx-background-color: #00562b; -fx-background-radius: 32; -fx-text-fill: #ffffff; -fx-font-size: 24px; -fx-font-weight: bold; -fx-alignment: center;"/>
+
+                <Label text="Staff Sign In"
+                       style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: #00562b;"/>
+
+                <Label text="Administrators and eatery staff can manage eateries, menus, accounts, and incoming orders."
+                       wrapText="true"
+                       style="-fx-font-size: 13px; -fx-text-fill: #5a6e63; -fx-text-alignment: center;"/>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <Button text="Sign In"
+                        maxWidth="Infinity"
+                        onAction="#handleSignIn"
+                        style="-fx-background-color: #e6f2ec; -fx-text-fill: #00562b; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 9; -fx-padding: 12 0; -fx-cursor: hand;"/>
+            </VBox>
+        </HBox>
+
+        <Label text="Stationary Eatery Kiosk  •  De La Salle University"
+               style="-fx-font-size: 11px; -fx-text-fill: #9fd4b6;"/>
+    </VBox>
+</StackPane>

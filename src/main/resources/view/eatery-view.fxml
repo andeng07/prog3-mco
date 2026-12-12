@@ -18,6 +18,8 @@
             </padding>
             <Label fx:id="eateryTitleLabel" text="Eatery Management" wrapText="true"
                    style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #ffffff;"/>
+            <Label text="Eatery Console" wrapText="true"
+                   style="-fx-font-size: 11px; -fx-text-fill: #a7d7be;"/>
             <Separator style="-fx-opacity: 0.25;"/>
             <Label text="GENERAL"
                    style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #a7d7be; -fx-padding: 2 6 2 6;"/>

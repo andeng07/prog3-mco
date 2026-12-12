@@ -1,6 +1,8 @@
 package ph.edu.dlsu.kiosk.controller;
 
 import javafx.event.ActionEvent;
+import javafx.application.Platform;
+import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.paint.Color;
 import lombok.Setter;
@@ -27,6 +29,17 @@ public class LoginController {
     public PasswordField passwordField;
     public Button loginButton;
     public Label statusLabel;
+
+    @FXML
+    private void initialize() {
+        loginButton.setDefaultButton(true);
+        Platform.runLater(emailField::requestFocus);
+    }
+
+    @FXML
+    private void handleEmailEnter() {
+        passwordField.requestFocus();
+    }
 
     public void handleLogin(ActionEvent actionEvent) throws IOException {
         clearStatus();
@@ -68,6 +81,7 @@ public class LoginController {
         Optional<Account> accountResult =
                 accountRepository.getAccount(emailResult.getValue());
 
+
         if (accountResult.isEmpty()) {
             showError("Cannot find account");
             return;
@@ -80,11 +94,20 @@ public class LoginController {
             return;
         }
 
+        if (!account.getPassword().equals(passwordResult.getValue())){
+            showError("Wrong password!");
+            return;
+        }
+
         switch (account) {
             case AdminAccount a -> viewManager.showAdmin(a);
             case EateryAccount a -> viewManager.showEatery(a);
             default -> showError("An unexpected error occurred.");
         }
+    }
+
+    public void handleBack(ActionEvent actionEvent) throws IOException {
+        viewManager.showLanding();
     }
 
     private boolean matchesAccountType(Account account, String accountType) {

@@ -2,14 +2,19 @@ package ph.edu.dlsu.kiosk.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.Node;
+import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import lombok.Setter;
-import ph.edu.dlsu.kiosk.controller.eatery.*;
+import ph.edu.dlsu.kiosk.controller.eatery.AccountsController;
+import ph.edu.dlsu.kiosk.controller.eatery.DashboardController;
+import ph.edu.dlsu.kiosk.controller.eatery.MenuController;
+import ph.edu.dlsu.kiosk.controller.eatery.OrdersController;
 import ph.edu.dlsu.kiosk.model.account.variant.EateryAccount;
 import ph.edu.dlsu.kiosk.persistence.AccountRepository;
-import ph.edu.dlsu.kiosk.persistence.IngredientRepository;
+import ph.edu.dlsu.kiosk.persistence.CategoryRepository;
+import ph.edu.dlsu.kiosk.persistence.EateryRepository;
 import ph.edu.dlsu.kiosk.persistence.MenuItemRepository;
 import ph.edu.dlsu.kiosk.persistence.OrderRepository;
 import ph.edu.dlsu.kiosk.view.ViewManager;
@@ -22,6 +27,9 @@ public class EateryController {
 
     @FXML
     private StackPane contentStackPane;
+
+    @FXML
+    private Label eateryTitleLabel;
 
     @FXML
     private VBox dashboard;
@@ -57,25 +65,39 @@ public class EateryController {
         contentStackPane.getChildren().setAll(page);
     }
 
-    public void initializePages(EateryAccount account, OrderRepository orderRepository, MenuItemRepository menuItemRepository, IngredientRepository ingredientRepository, AccountRepository accountRepository) {
-        dashboardController.initialize(account, orderRepository);
+    public void initializePages(
+            EateryAccount account,
+            OrderRepository orderRepository,
+            MenuItemRepository menuItemRepository,
+            CategoryRepository categoryRepository,
+            AccountRepository accountRepository,
+            EateryRepository eateryRepository
+    ) {
+        eateryRepository.getEatery(account.getEateryId()).ifPresent(eatery ->
+                eateryTitleLabel.setText(eatery.getName().getValue())
+        );
+
+        dashboardController.initialize(account, orderRepository, eateryRepository);
         ordersController.initialize(account, orderRepository);
-        menuController.initialize(account, menuItemRepository, ingredientRepository);
+        menuController.initialize(account, menuItemRepository, categoryRepository);
         accountsController.initialize(account, accountRepository);
     }
 
     @FXML
     private void handleShowDashboard() {
+        dashboardController.refresh();
         showPage(dashboard);
     }
 
     @FXML
     private void handleShowOrders() {
+        ordersController.refresh();
         showPage(orders);
     }
 
     @FXML
     private void handleShowMenu() {
+        menuController.refresh();
         showPage(menu);
     }
 
@@ -96,6 +118,6 @@ public class EateryController {
 
     @FXML
     private void handleSignOut() throws IOException {
-        viewManager.showLogin();
+        viewManager.showLanding();
     }
 }

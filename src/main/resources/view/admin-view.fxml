@@ -28,6 +28,10 @@
                    wrapText="true"
                    style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #ffffff;"/>
 
+            <Label text="Kiosk control center"
+                   wrapText="true"
+                   style="-fx-font-size: 11px; -fx-text-fill: #a7d7be;"/>
+
             <Separator style="-fx-opacity: 0.25;"/>
 
             <Label text="MANAGEMENT"

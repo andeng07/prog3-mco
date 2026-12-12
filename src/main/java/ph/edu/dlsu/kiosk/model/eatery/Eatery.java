@@ -5,19 +5,20 @@ import ph.edu.dlsu.kiosk.model.common.Email;
 import ph.edu.dlsu.kiosk.model.common.Id;
 import ph.edu.dlsu.kiosk.model.common.Name;
 
+import java.util.UUID;
+
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @AllArgsConstructor()
 @Getter
 @Setter
 public class Eatery {
     @EqualsAndHashCode.Include
-    private final @NonNull Id<Eatery, Integer> id;
+    private final @NonNull Id<Eatery, UUID> id;
     private @NonNull Name name;
     private @NonNull Email email;
-    @Getter(AccessLevel.NONE) @Setter(AccessLevel.NONE)
     private @NonNull Status status;
     private @NonNull PhoneNumber phoneNumber;
-    private @NonNull Name location;
+    private @NonNull EateryLocation location;
 
     public Eatery(Eatery other) {
         this(other.id, other.name, other.email, other.status, other.phoneNumber, other.location);

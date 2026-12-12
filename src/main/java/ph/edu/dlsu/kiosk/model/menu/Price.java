@@ -1,5 +1,6 @@
 package ph.edu.dlsu.kiosk.model.menu;
 
+import lombok.Getter;
 import lombok.Value;
 import ph.edu.dlsu.kiosk.common.Result;
 
@@ -7,10 +8,11 @@ import ph.edu.dlsu.kiosk.common.Result;
 public class Price {
     public static final Price ZERO = new Price(0);
 
-    long value;
+    @Getter
+    long centavos;
 
-    private Price(long value) {
-        this.value = value;
+    private Price(long centavos) {
+        this.centavos = centavos;
     }
 
     public static Result<Price, Error> ofCentavos(long value) {

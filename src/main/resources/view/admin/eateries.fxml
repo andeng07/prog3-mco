@@ -1,58 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
 <VBox xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="ph.edu.dlsu.kiosk.controller.admin.EateriesController"
-      spacing="16.0"
+      spacing="14.0"
       style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-border-color: #d8e6de; -fx-border-radius: 12; -fx-padding: 20.0; -fx-effect: dropshadow(gaussian, rgba(0, 77, 37, 0.08), 12, 0, 0, 4);">
 
-    <HBox alignment="CENTER_LEFT" spacing="10.0">
-        <Label text="Eateries"
-               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #00562b;"/>
-
+    <HBox alignment="CENTER_LEFT" spacing="12.0">
+        <VBox spacing="3.0">
+            <Label text="Eateries"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #00562b;"/>
+            <Label fx:id="eateriesCountLabel" text="Loading eateries..."
+                   style="-fx-font-size: 12px; -fx-text-fill: #5a6e63;"/>
+        </VBox>
         <Region HBox.hgrow="ALWAYS"/>
-
         <Button fx:id="addEateryButton"
-                text="Add"
+                text="+ Add Eatery"
                 onAction="#handleAddEatery"
-                style="-fx-background-color: #00703c; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 8 16; -fx-cursor: hand;"/>
-
-        <Button fx:id="editEateryButton"
-                text="Edit"
-                onAction="#handleEditEatery"
-                style="-fx-background-color: #e6f2ec; -fx-text-fill: #00562b; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 8 16; -fx-cursor: hand;"/>
-
-        <Button fx:id="deleteEateryButton"
-                text="Delete"
-                onAction="#handleDeleteEatery"
-                style="-fx-background-color: #fdecea; -fx-text-fill: #c62828; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 8 16; -fx-cursor: hand;"/>
+                style="-fx-background-color: #00703c; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 9 18; -fx-cursor: hand;"/>
     </HBox>
 
-    <TableView fx:id="eateriesTable" VBox.vgrow="ALWAYS"
-               style="-fx-background-color: #ffffff; -fx-border-color: #d8e6de; -fx-border-radius: 10; -fx-background-radius: 10;">
-        <columns>
-            <TableColumn fx:id="eateryIdColumn"
-                         text="ID" prefWidth="60.0"/>
-
-            <TableColumn fx:id="eateryNameColumn"
-                         text="Name" prefWidth="160.0"/>
-
-            <TableColumn fx:id="eateryEmailColumn"
-                         text="Email" prefWidth="190.0"/>
-
-            <TableColumn fx:id="eateryPhoneColumn"
-                         text="Phone" prefWidth="130.0"/>
-
-            <TableColumn fx:id="eateryLocationColumn"
-                         text="Location" prefWidth="180.0"/>
-
-            <TableColumn fx:id="eateryStatusColumn"
-                         text="Status" prefWidth="90.0"/>
-        </columns>
-    </TableView>
-
+    <StackPane VBox.vgrow="ALWAYS"
+               style="-fx-background-color: #f4f9f6; -fx-background-radius: 10; -fx-border-color: #e2efe8; -fx-border-radius: 10;">
+        <padding>
+            <Insets top="12.0" right="12.0" bottom="12.0" left="12.0"/>
+        </padding>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER"
+                    style="-fx-background: transparent; -fx-background-color: transparent; -fx-padding: 0;">
+            <FlowPane fx:id="eateriesBox" hgap="14.0" vgap="14.0" alignment="TOP_LEFT"
+                      style="-fx-padding: 2;"/>
+        </ScrollPane>
+    </StackPane>
 </VBox>

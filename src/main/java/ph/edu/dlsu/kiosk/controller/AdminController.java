@@ -9,6 +9,7 @@ import lombok.Setter;
 import ph.edu.dlsu.kiosk.controller.admin.EateriesController;
 import ph.edu.dlsu.kiosk.persistence.AccountRepository;
 import ph.edu.dlsu.kiosk.persistence.EateryRepository;
+import ph.edu.dlsu.kiosk.persistence.LocationRepository;
 import ph.edu.dlsu.kiosk.view.ViewManager;
 
 import java.io.IOException;
@@ -29,14 +30,14 @@ public class AdminController {
 
     public void initialize(
             EateryRepository eateryRepository,
+            LocationRepository locationRepository,
             AccountRepository accountRepository
-    ){
+    ) {
         eateriesController.initialize(
                 eateryRepository,
+                locationRepository,
                 accountRepository
         );
-
-        eateriesController.initialize(eateryRepository, accountRepository);
     }
 
     @FXML
@@ -46,6 +47,6 @@ public class AdminController {
 
     @FXML
     private void handleSignOut() throws IOException {
-        viewManager.showLogin();
+        viewManager.showLanding();
     }
 }
