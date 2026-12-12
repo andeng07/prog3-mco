@@ -18,6 +18,8 @@
             </padding>
             <Label fx:id="eateryTitleLabel" text="Eatery Management" wrapText="true"
                    style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #ffffff;"/>
+            <Label text="Eatery Console" wrapText="true"
+                   style="-fx-font-size: 11px; -fx-text-fill: #a7d7be;"/>
             <Separator style="-fx-opacity: 0.25;"/>
             <Label text="GENERAL"
                    style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #a7d7be; -fx-padding: 2 6 2 6;"/>
@@ -32,8 +34,6 @@
                 </VBox.margin>
             </Label>
             <Button fx:id="menuNavButton" text="Menu" maxWidth="Infinity" onAction="#handleShowMenu"
-                    style="-fx-background-color: transparent; -fx-text-fill: #e8f5ee; -fx-alignment: CENTER_LEFT; -fx-padding: 9 12; -fx-background-radius: 8; -fx-font-size: 13px; -fx-cursor: hand;"/>
-            <Button fx:id="ingredientsNavButton" text="Ingredients" maxWidth="Infinity" onAction="#handleShowIngredients"
                     style="-fx-background-color: transparent; -fx-text-fill: #e8f5ee; -fx-alignment: CENTER_LEFT; -fx-padding: 9 12; -fx-background-radius: 8; -fx-font-size: 13px; -fx-cursor: hand;"/>
             <Button fx:id="accountsNavButton" text="Accounts" maxWidth="Infinity" onAction="#handleShowAccounts"
                     style="-fx-background-color: transparent; -fx-text-fill: #e8f5ee; -fx-alignment: CENTER_LEFT; -fx-padding: 9 12; -fx-background-radius: 8; -fx-font-size: 13px; -fx-cursor: hand;"/>
@@ -58,7 +58,6 @@
             <fx:include fx:id="dashboard" source="eatery/dashboard.fxml"/>
             <fx:include fx:id="orders" source="eatery/orders.fxml"/>
             <fx:include fx:id="menu" source="eatery/menu.fxml"/>
-            <fx:include fx:id="ingredients" source="eatery/ingredients.fxml"/>
             <fx:include fx:id="accounts" source="eatery/accounts.fxml"/>
         </StackPane>
     </center>

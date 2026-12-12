@@ -8,7 +8,9 @@ import ph.edu.dlsu.kiosk.model.account.AccountName;
 import ph.edu.dlsu.kiosk.model.account.Password;
 import ph.edu.dlsu.kiosk.model.account.permission.PermissionSet;
 import ph.edu.dlsu.kiosk.model.account.variant.AdminAccount;
+import ph.edu.dlsu.kiosk.model.account.variant.AdminPermission;
 import ph.edu.dlsu.kiosk.model.account.variant.EateryAccount;
+import ph.edu.dlsu.kiosk.model.account.variant.EateryPermission;
 import ph.edu.dlsu.kiosk.model.common.Copyable;
 import ph.edu.dlsu.kiosk.model.common.Email;
 import ph.edu.dlsu.kiosk.model.common.Id;
@@ -99,7 +101,7 @@ public class AccountRepository {
                     last_name,
                     email,
                     password,
-                    role
+                    permission
                 )
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                 ON DUPLICATE KEY UPDATE
@@ -109,7 +111,7 @@ public class AccountRepository {
                     last_name = VALUES(last_name),
                     email = VALUES(email),
                     password = VALUES(password),
-                    role = VALUES(role)
+                    permission = VALUES(permission)
                 """;
 
         String middleName = account.getName().getMiddleName() == null
@@ -120,7 +122,11 @@ public class AccountRepository {
                 ? eateryAccount.getEateryId().getValue()
                 : null;
 
-        int role = account instanceof AdminAccount ? 1 : 0;
+        int permissionMask = switch (account) {
+            case AdminAccount admin -> admin.getPermissions().getMask();
+            case EateryAccount eatery -> eatery.getPermissions().getMask();
+            default -> 0;
+        };
 
         try (PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setString(1, account.getId().getValue().toString());
@@ -130,7 +136,7 @@ public class AccountRepository {
             statement.setString(5, account.getName().getLastName().getValue());
             statement.setString(6, account.getEmail().getValue());
             statement.setString(7, account.getPassword().getValue());
-            statement.setInt(8, role);
+            statement.setInt(8, permissionMask);
 
             return statement.executeUpdate() > 0;
         } catch (SQLException e) {
@@ -168,13 +174,13 @@ public class AccountRepository {
 
     private Optional<Account> mapAccount(ResultSet resultSet) throws SQLException {
         String id = resultSet.getString("id");
-        String eateryId = resultSet.getString("eatery_id");
+        String eateryIdStr = resultSet.getString("eatery_id");
         String firstName = resultSet.getString("first_name");
         String middleName = resultSet.getString("middle_name");
         String lastName = resultSet.getString("last_name");
         String email = resultSet.getString("email");
         String password = resultSet.getString("password");
-        int role = resultSet.getInt("role");
+        int permissionMask = resultSet.getInt("permission");
 
         Result<AccountName, Name.Error> nameResult =
                 AccountName.of(firstName, middleName, lastName);
@@ -186,41 +192,32 @@ public class AccountRepository {
         }
 
         Id<Account, UUID> accountId = new Id<>(UUID.fromString(id));
+        Optional<Id<Eatery, UUID>> eateryId = eateryIdStr != null
+                ? Optional.of(new Id<>(UUID.fromString(eateryIdStr)))
+                : Optional.empty();
         AccountName accountName = nameResult.getValue();
         Email accountEmail = emailResult.getValue();
         Password accountPassword = Password.ofHashed(password);
 
-        return switch (role) {
-            case 1 -> Optional.of(
-                    new AdminAccount(
+        if (eateryId.isEmpty()) {
+            return Optional.of(new AdminAccount(
+                    accountId,
+                    accountName,
+                    accountEmail,
+                    accountPassword,
+                    new PermissionSet<AdminPermission>(permissionMask)
+            ));
+        } else {
+            return Optional.of(
+                    new EateryAccount(
                             accountId,
+                            eateryId.get(),
                             accountName,
                             accountEmail,
                             accountPassword,
-                            PermissionSet.empty()
+                            new PermissionSet<EateryPermission>(permissionMask)
                     )
             );
-
-            case 0 -> {
-                if (eateryId == null) {
-                    yield Optional.empty();
-                }
-
-                Id<Eatery, UUID> accountEateryId = new Id<>(UUID.fromString(eateryId));
-
-                yield Optional.of(
-                        new EateryAccount(
-                                accountId,
-                                accountEateryId,
-                                accountName,
-                                accountEmail,
-                                accountPassword,
-                                PermissionSet.empty()
-                        )
-                );
-            }
-
-            default -> Optional.empty();
-        };
+        }
     }
 }

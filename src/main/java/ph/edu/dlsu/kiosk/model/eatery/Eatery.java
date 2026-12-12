@@ -18,7 +18,7 @@ public class Eatery {
     private @NonNull Email email;
     private @NonNull Status status;
     private @NonNull PhoneNumber phoneNumber;
-    private @NonNull Name location;
+    private @NonNull EateryLocation location;
 
     public Eatery(Eatery other) {
         this(other.id, other.name, other.email, other.status, other.phoneNumber, other.location);

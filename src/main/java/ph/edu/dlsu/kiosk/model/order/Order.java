@@ -2,8 +2,8 @@ package ph.edu.dlsu.kiosk.model.order;
 
 import lombok.*;
 import ph.edu.dlsu.kiosk.model.common.Id;
-import ph.edu.dlsu.kiosk.model.customer.Customer;
 import ph.edu.dlsu.kiosk.model.eatery.Eatery;
+import ph.edu.dlsu.kiosk.model.location.Location;
 import ph.edu.dlsu.kiosk.model.menu.Price;
 
 import java.time.Instant;
@@ -36,15 +36,15 @@ public class Order {
     private final @NonNull Id<Order, UUID> id;
 
     private final @NonNull Id<Eatery, UUID> eateryId;
-    private final @NonNull Id<Customer, UUID> customerId;
     private final @NonNull Fulfillment fulfillment;
+    private final @NonNull Location location;
     @Getter(AccessLevel.NONE)
     private final @NonNull List<OrderLine> orderLines;
     @Getter(AccessLevel.NONE)
     private final @NonNull List<OrderEvent> history;
 
     public Order(Order other) {
-        this(other.getId(), other.getEateryId(), other.getCustomerId(), other.getFulfillment(), other.getOrderLines(), other.getHistory());
+        this(other.id, other.eateryId, other.fulfillment, other.location, other.getOrderLines(), other.getHistory());
     }
 
     public Price getTotalPrice() {

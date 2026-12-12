@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ph.edu.dlsu.kiosk.controller.kiosk.PlaceOrderController"
+      spacing="14.0"
+      style="-fx-background-color: #f4f9f6; -fx-font-family: 'System', 'Segoe UI', sans-serif;">
+    <padding>
+        <Insets top="22.0" right="26.0" bottom="22.0" left="26.0"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="14.0">
+        <VBox spacing="3.0">
+            <Label text="Order at the Kiosk"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #00562b;"/>
+            <Label fx:id="headerSubtitleLabel" text="Choose an open eatery to start your order."
+                   style="-fx-font-size: 13px; -fx-text-fill: #5a6e63;"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Back to Home" onAction="#handleExit"
+                style="-fx-background-color: #e6f2ec; -fx-text-fill: #00562b; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 8 16; -fx-cursor: hand;"/>
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="6.0">
+        <Label fx:id="step1Label" text="1   Eatery"/>
+        <Label text="›" style="-fx-text-fill: #a7c7b5; -fx-font-size: 15px;"/>
+        <Label fx:id="step2Label" text="2   Menu"/>
+        <Label text="›" style="-fx-text-fill: #a7c7b5; -fx-font-size: 15px;"/>
+        <Label fx:id="step3Label" text="3   Summary"/>
+        <Label text="›" style="-fx-text-fill: #a7c7b5; -fx-font-size: 15px;"/>
+        <Label fx:id="step4Label" text="4   Checkout"/>
+    </HBox>
+
+    <StackPane VBox.vgrow="ALWAYS">
+        <VBox fx:id="eateryStep" spacing="12.0" maxWidth="Infinity" maxHeight="Infinity">
+            <Label text="Where would you like to eat?"
+                   style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #16291e;"/>
+
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS"
+                        style="-fx-background: transparent; -fx-background-color: transparent; -fx-padding: 0;">
+                <GridPane fx:id="eateryGrid" hgap="16.0" vgap="16.0" maxWidth="Infinity">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="33.333333"/>
+                        <ColumnConstraints percentWidth="33.333333"/>
+                        <ColumnConstraints percentWidth="33.333334"/>
+                    </columnConstraints>
+                </GridPane>
+            </ScrollPane>
+        </VBox>
+
+        <VBox fx:id="menuStep" spacing="12.0" visible="false" managed="false" maxWidth="Infinity" maxHeight="Infinity">
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <VBox spacing="2.0">
+                    <Label fx:id="menuEateryLabel" text="Eatery"
+                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #00562b;"/>
+                    <Label fx:id="menuLocationLabel" text=""
+                           style="-fx-font-size: 12px; -fx-text-fill: #5a6e63;"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <ComboBox fx:id="categoryFilterComboBox" prefWidth="180.0"
+                          promptText="All categories"
+                          style="-fx-background-color: #ffffff; -fx-border-color: #c2dcd0; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 3 6;"/>
+                <Button text="Change Eatery" onAction="#handleChangeEatery"
+                        style="-fx-background-color: #e6f2ec; -fx-text-fill: #00562b; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 8 16; -fx-cursor: hand;"/>
+            </HBox>
+
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS"
+                        style="-fx-background: transparent; -fx-background-color: transparent; -fx-padding: 0;">
+                <GridPane fx:id="menuGrid" hgap="16.0" vgap="16.0" maxWidth="Infinity">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="33.333333"/>
+                        <ColumnConstraints percentWidth="33.333333"/>
+                        <ColumnConstraints percentWidth="33.333334"/>
+                    </columnConstraints>
+                </GridPane>
+            </ScrollPane>
+
+            <HBox alignment="CENTER_LEFT" spacing="14.0"
+                  style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-border-color: #d8e6de; -fx-border-radius: 12; -fx-padding: 12 16; -fx-effect: dropshadow(gaussian, rgba(0, 77, 37, 0.08), 10, 0, 0, 3);">
+                <Label fx:id="menuStatusLabel" text=""
+                       style="-fx-font-size: 12px; -fx-text-fill: #5a6e63;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="cartCountLabel" text="0 items"
+                       style="-fx-font-size: 13px; -fx-text-fill: #1e3529;"/>
+                <Label fx:id="cartTotalLabel" text="₱0.00"
+                       style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #00562b;"/>
+                <Button fx:id="viewSummaryButton" text="View Summary" onAction="#handleViewSummary"
+                        style="-fx-background-color: #00703c; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 9 18; -fx-cursor: hand;"/>
+            </HBox>
+        </VBox>
+
+        <VBox fx:id="summaryStep" spacing="12.0" visible="false" managed="false" maxWidth="Infinity" maxHeight="Infinity">
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <VBox spacing="2.0">
+                    <Label text="Review your order"
+                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #00562b;"/>
+                    <Label fx:id="summaryEateryLabel" text=""
+                           style="-fx-font-size: 12px; -fx-text-fill: #5a6e63;"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Back to Menu" onAction="#handleBackToMenu"
+                        style="-fx-background-color: #e6f2ec; -fx-text-fill: #00562b; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 8 16; -fx-cursor: hand;"/>
+            </HBox>
+
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS"
+                        style="-fx-background: transparent; -fx-background-color: transparent; -fx-padding: 0;">
+                <VBox fx:id="summaryItemsBox" spacing="10.0" maxWidth="Infinity"/>
+            </ScrollPane>
+
+            <HBox alignment="CENTER_LEFT" spacing="14.0"
+                  style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-border-color: #d8e6de; -fx-border-radius: 12; -fx-padding: 12 16;">
+                <Label text="Subtotal"
+                       style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1e3529;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="summaryTotalLabel" text="₱0.00"
+                       style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #00562b;"/>
+                <Button fx:id="checkoutButton" text="Checkout" onAction="#handleCheckout"
+                        style="-fx-background-color: #00703c; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 9 20; -fx-cursor: hand;"/>
+            </HBox>
+        </VBox>
+
+        <VBox fx:id="checkoutStep" spacing="12.0" visible="false" managed="false" maxWidth="Infinity" maxHeight="Infinity">
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <VBox spacing="2.0">
+                    <Label text="Checkout"
+                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #00562b;"/>
+                    <Label fx:id="checkoutEateryLabel" text=""
+                           style="-fx-font-size: 12px; -fx-text-fill: #5a6e63;"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Back to Summary" onAction="#handleBackToSummary"
+                        style="-fx-background-color: #e6f2ec; -fx-text-fill: #00562b; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 8 16; -fx-cursor: hand;"/>
+            </HBox>
+
+            <HBox spacing="18.0" VBox.vgrow="ALWAYS">
+                <VBox spacing="10.0" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-border-color: #d8e6de; -fx-border-radius: 12; -fx-padding: 18; -fx-effect: dropshadow(gaussian, rgba(0, 77, 37, 0.08), 10, 0, 0, 3);">
+                    <Label text="Order details"
+                           style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #16291e;"/>
+                    <Label text="Choose how you want to receive your order."
+                           style="-fx-font-size: 12px; -fx-text-fill: #5a6e63;"/>
+
+                    <Label text="Eatery location"
+                           style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1e3529; -fx-padding: 6 0 0 0;"/>
+                    <ComboBox fx:id="locationComboBox" maxWidth="Infinity"
+                              promptText="Select location"
+                              style="-fx-background-color: #f4f9f6; -fx-border-color: #c2dcd0; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 3 6;"/>
+
+                    <Label text="Order type"
+                           style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1e3529; -fx-padding: 6 0 0 0;"/>
+                    <ComboBox fx:id="fulfillmentComboBox" maxWidth="Infinity"
+                              style="-fx-background-color: #f4f9f6; -fx-border-color: #c2dcd0; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 3 6;"/>
+
+                    <Label text="Pickup orders are collected here. Delivery orders are prepared at this location."
+                           wrapText="true"
+                           style="-fx-font-size: 11px; -fx-text-fill: #5a6e63;"/>
+                    <Region VBox.vgrow="ALWAYS"/>
+                    <Label text="Your order is saved to the kiosk and sent to the eatery."
+                           wrapText="true"
+                           style="-fx-font-size: 11px; -fx-text-fill: #5a6e63;"/>
+                </VBox>
+
+                <VBox prefWidth="380.0" minWidth="380.0" spacing="10.0"
+                      style="-fx-background-color: #ffffff; -fx-background-radius: 12; -fx-border-color: #d8e6de; -fx-border-radius: 12; -fx-padding: 18; -fx-effect: dropshadow(gaussian, rgba(0, 77, 37, 0.08), 10, 0, 0, 3);">
+                    <Label text="Order summary"
+                           style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #16291e;"/>
+
+                    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS"
+                                style="-fx-background: transparent; -fx-background-color: transparent; -fx-padding: 0;">
+                        <VBox fx:id="checkoutItemsBox" spacing="8.0" maxWidth="Infinity"/>
+                    </ScrollPane>
+
+                    <Separator/>
+                    <HBox>
+                        <Label text="Subtotal" style="-fx-font-size: 12px; -fx-text-fill: #5a6e63;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="checkoutSubtotalLabel" text="₱0.00" style="-fx-font-size: 12px; -fx-text-fill: #1e3529;"/>
+                    </HBox>
+                    <HBox>
+                        <Label text="Delivery fee" style="-fx-font-size: 12px; -fx-text-fill: #5a6e63;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="checkoutFeeLabel" text="₱0.00" style="-fx-font-size: 12px; -fx-text-fill: #1e3529;"/>
+                    </HBox>
+                    <HBox>
+                        <Label text="Total" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #16291e;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="checkoutTotalLabel" text="₱0.00" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #00562b;"/>
+                    </HBox>
+
+                    <Button fx:id="placeOrderButton" text="Place Order" maxWidth="Infinity" onAction="#handlePlaceOrder"
+                            style="-fx-background-color: #00703c; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 8; -fx-padding: 11 0; -fx-cursor: hand;"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </StackPane>
+</VBox>

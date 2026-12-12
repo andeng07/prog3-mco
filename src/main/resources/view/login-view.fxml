@@ -7,8 +7,10 @@
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
@@ -26,6 +28,21 @@
         <effect>
             <DropShadow blurType="GAUSSIAN" color="#00000040" offsetY="8.0" radius="20.0"/>
         </effect>
+
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <Label text="SE"
+                   minWidth="40.0" minHeight="40.0" maxWidth="40.0" maxHeight="40.0"
+                   alignment="CENTER"
+                   style="-fx-background-color: #00703c; -fx-background-radius: 20; -fx-text-fill: #ffffff; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+            <VBox spacing="1.0">
+                <Label text="Stationary Eatery"
+                       style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #00562b;"/>
+                <Label text="Staff Portal"
+                       style="-fx-font-size: 11px; -fx-text-fill: #5a6e63;"/>
+            </VBox>
+        </HBox>
+
+        <Separator/>
 
         <VBox spacing="4.0">
             <Label style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #00562b;"
@@ -51,14 +68,14 @@
         <VBox spacing="6.0">
             <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1e3529;"
                    text="Email"/>
-            <TextField fx:id="emailField" promptText="Enter your email"
+            <TextField fx:id="emailField" promptText="Enter your email" onAction="#handleEmailEnter"
                        style="-fx-background-color: #f4f9f6; -fx-border-color: #c2dcd0; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 9 12; -fx-font-size: 13px;"/>
         </VBox>
 
         <VBox spacing="6.0">
             <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1e3529;"
                    text="Password"/>
-            <PasswordField fx:id="passwordField" promptText="Enter your password"
+            <PasswordField fx:id="passwordField" promptText="Enter your password" onAction="#handleLogin"
                            style="-fx-background-color: #f4f9f6; -fx-border-color: #c2dcd0; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 9 12; -fx-font-size: 13px;"/>
         </VBox>
 
@@ -70,9 +87,9 @@
             </VBox.margin>
         </Button>
 
-        <Button maxWidth="Infinity" onAction="#handleCustomer"
+        <Button maxWidth="Infinity" onAction="#handleBack"
                 style="-fx-background-color: #e6f2ec; -fx-text-fill: #00562b; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 10 0; -fx-cursor: hand;"
-                text="Order as a Customer"/>
+                text="Back to Home"/>
 
         <Label fx:id="statusLabel" alignment="CENTER" maxWidth="Infinity"
                style="-fx-text-fill: #d32f2f; -fx-font-size: 12px;" wrapText="true"/>

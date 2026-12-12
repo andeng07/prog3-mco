@@ -1,6 +1,8 @@
 package ph.edu.dlsu.kiosk.controller;
 
 import javafx.event.ActionEvent;
+import javafx.application.Platform;
+import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.paint.Color;
 import lombok.Setter;
@@ -27,6 +29,17 @@ public class LoginController {
     public PasswordField passwordField;
     public Button loginButton;
     public Label statusLabel;
+
+    @FXML
+    private void initialize() {
+        loginButton.setDefaultButton(true);
+        Platform.runLater(emailField::requestFocus);
+    }
+
+    @FXML
+    private void handleEmailEnter() {
+        passwordField.requestFocus();
+    }
 
     public void handleLogin(ActionEvent actionEvent) throws IOException {
         clearStatus();
@@ -93,8 +106,8 @@ public class LoginController {
         }
     }
 
-    public void handleCustomer(ActionEvent actionEvent) throws IOException {
-        viewManager.showCustomerEntry();
+    public void handleBack(ActionEvent actionEvent) throws IOException {
+        viewManager.showLanding();
     }
 
     private boolean matchesAccountType(Account account, String accountType) {
