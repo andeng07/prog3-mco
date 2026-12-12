@@ -1,6 +1,9 @@
 
 package ph.edu.dlsu.kiosk.controller.eatery;
 
+import javafx.animation.Animation;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
@@ -10,14 +13,22 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 
+import javafx.util.Duration;
 import ph.edu.dlsu.kiosk.model.account.variant.EateryAccount;
+import ph.edu.dlsu.kiosk.model.common.Id;
+import ph.edu.dlsu.kiosk.model.customer.Customer;
 import ph.edu.dlsu.kiosk.model.menu.Price;
 import ph.edu.dlsu.kiosk.model.order.Order;
 import ph.edu.dlsu.kiosk.model.order.OrderStage;
+import ph.edu.dlsu.kiosk.persistence.CustomerRepository;
 import ph.edu.dlsu.kiosk.persistence.OrderRepository;
+import ph.edu.dlsu.kiosk.view.Format;
 
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 
 public class OrdersController {
     @FXML private Button viewOrderDetailsButton;
@@ -26,6 +37,7 @@ public class OrdersController {
 
     @FXML private TableView<Order> ordersTable;
     @FXML private TableColumn<Order, String> orderIdColumn;
+    @FXML private TableColumn<Order, String> orderCustomerColumn;
     @FXML private TableColumn<Order, String> orderStageColumn;
     @FXML private TableColumn<Order, String> orderFulfillmentColumn;
     @FXML private TableColumn<Order, Number> orderLinesCountColumn;
@@ -34,6 +46,10 @@ public class OrdersController {
 
     private EateryAccount account;
     private OrderRepository orderRepository;
+    private CustomerRepository customerRepository;
+
+    private final Map<Id<Customer, UUID>, String> customerNames = new HashMap<>();
+    private Timeline autoRefresh;
 
     private static final DateTimeFormatter DATE_FORMAT =
             DateTimeFormatter.ofPattern("MMM d, yyyy h:mm a")
@@ -72,7 +88,13 @@ public class OrdersController {
     private void configureTable() {
         orderIdColumn.setCellValueFactory(cell ->
                 new SimpleStringProperty(
-                        String.valueOf(cell.getValue().getId().getValue())
+                        Format.shortId(cell.getValue().getId())
+                )
+        );
+
+        orderCustomerColumn.setCellValueFactory(cell ->
+                new SimpleStringProperty(
+                        customerNames.getOrDefault(cell.getValue().getCustomerId(), "-")
                 )
         );
 
@@ -111,7 +133,7 @@ public class OrdersController {
 
                         setText(empty || price == null
                                 ? null
-                                : String.format("₱%.2f", price.getValue() / 100.0)
+                                : String.format("₱%.2f", price.getCentavos() / 100.0)
                         );
                     }
                 }
@@ -130,22 +152,53 @@ public class OrdersController {
 
     public void initialize(
             EateryAccount account,
-            OrderRepository orderRepository
+            OrderRepository orderRepository,
+            CustomerRepository customerRepository
     ) {
         this.account = account;
         this.orderRepository = orderRepository;
+        this.customerRepository = customerRepository;
 
         refresh();
+        startAutoRefresh();
+    }
+
+    private void startAutoRefresh() {
+        autoRefresh = new Timeline(new KeyFrame(Duration.seconds(5), event -> {
+            if (ordersTable.getScene() == null || ordersTable.getScene().getWindow() == null) {
+                autoRefresh.stop();
+                return;
+            }
+            refresh();
+        }));
+        autoRefresh.setCycleCount(Animation.INDEFINITE);
+        autoRefresh.play();
     }
 
     public void refresh() {
-        ordersTable.getItems().setAll(
-                orderRepository.getOrders().stream()
-                        .filter(order ->
-                                order.getEateryId().equals(account.getEateryId())
-                        )
-                        .toList()
-        );
+        Order selected = ordersTable.getSelectionModel().getSelectedItem();
+        UUID selectedId = selected == null ? null : selected.getId().getValue();
+        OrderStage chosenStage = orderStageComboBox.getValue();
+
+        customerNames.clear();
+        for (Customer customer : customerRepository.getCustomers()) {
+            customerNames.put(customer.getId(), customer.getName().getValue());
+        }
+
+        ordersTable.getItems().setAll(orderRepository.getOrders(account.getEateryId()));
+
+        if (selectedId != null) {
+            for (Order order : ordersTable.getItems()) {
+                if (order.getId().getValue().equals(selectedId)) {
+                    ordersTable.getSelectionModel().select(order);
+                    break;
+                }
+            }
+
+            if (chosenStage != null && orderStageComboBox.getItems().contains(chosenStage)) {
+                orderStageComboBox.setValue(chosenStage);
+            }
+        }
     }
 
     private void updateTransitionButton() {
@@ -171,7 +224,11 @@ public class OrdersController {
         StringBuilder details = new StringBuilder();
 
         details.append("Order ID: ")
-                .append(order.getId().getValue())
+                .append(Format.shortId(order.getId()))
+                .append("\n");
+
+        details.append("Customer: ")
+                .append(customerNames.getOrDefault(order.getCustomerId(), "-"))
                 .append("\n");
 
         details.append("Stage: ")
@@ -191,16 +248,16 @@ public class OrdersController {
                         .append(" x ")
                         .append(line.getQuantity().getValue())
                         .append(" @ ")
-                        .append(line.getUnitPrice().getValue() / 100.0)
+                        .append(line.getUnitPrice().getCentavos() / 100.0)
                         .append("\n")
         );
 
         details.append("\nTotal: ")
-                .append(order.getTotalPrice().getValue() / 100.0);
+                .append(order.getTotalPrice().getCentavos() / 100.0);
 
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Order Details");
-        alert.setHeaderText("Order #" + order.getId().getValue());
+        alert.setHeaderText("Order " + Format.shortId(order.getId()));
         alert.setContentText(details.toString());
         alert.showAndWait();
     }
