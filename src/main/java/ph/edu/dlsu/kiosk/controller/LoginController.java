@@ -87,6 +87,10 @@ public class LoginController {
         }
     }
 
+    public void handleCustomer(ActionEvent actionEvent) throws IOException {
+        viewManager.showCustomerEntry();
+    }
+
     private boolean matchesAccountType(Account account, String accountType) {
         return switch (accountType) {
             case "Admin" -> account instanceof AdminAccount;

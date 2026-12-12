@@ -9,6 +9,7 @@ import lombok.Setter;
 import ph.edu.dlsu.kiosk.controller.eatery.*;
 import ph.edu.dlsu.kiosk.model.account.variant.EateryAccount;
 import ph.edu.dlsu.kiosk.persistence.AccountRepository;
+import ph.edu.dlsu.kiosk.persistence.CustomerRepository;
 import ph.edu.dlsu.kiosk.persistence.IngredientRepository;
 import ph.edu.dlsu.kiosk.persistence.MenuItemRepository;
 import ph.edu.dlsu.kiosk.persistence.OrderRepository;
@@ -30,6 +31,8 @@ public class EateryController {
     @FXML
     private VBox menu;
     @FXML
+    private VBox ingredients;
+    @FXML
     private VBox accounts;
     @FXML
     private VBox statistics;
@@ -42,6 +45,8 @@ public class EateryController {
     private OrdersController ordersController;
     @FXML
     private MenuController menuController;
+    @FXML
+    private IngredientsController ingredientsController;
     @FXML
     private AccountsController accountsController;
 
@@ -57,26 +62,36 @@ public class EateryController {
         contentStackPane.getChildren().setAll(page);
     }
 
-    public void initializePages(EateryAccount account, OrderRepository orderRepository, MenuItemRepository menuItemRepository, IngredientRepository ingredientRepository, AccountRepository accountRepository) {
+    public void initializePages(EateryAccount account, OrderRepository orderRepository, MenuItemRepository menuItemRepository, IngredientRepository ingredientRepository, AccountRepository accountRepository, CustomerRepository customerRepository) {
         dashboardController.initialize(account, orderRepository);
-        ordersController.initialize(account, orderRepository);
+        ordersController.initialize(account, orderRepository, customerRepository);
         menuController.initialize(account, menuItemRepository, ingredientRepository);
+        ingredientsController.initialize(account, ingredientRepository);
         accountsController.initialize(account, accountRepository);
     }
 
     @FXML
     private void handleShowDashboard() {
+        dashboardController.refresh();
         showPage(dashboard);
     }
 
     @FXML
     private void handleShowOrders() {
+        ordersController.refresh();
         showPage(orders);
     }
 
     @FXML
     private void handleShowMenu() {
+        menuController.refresh();
         showPage(menu);
+    }
+
+    @FXML
+    private void handleShowIngredients() {
+        ingredientsController.refresh();
+        showPage(ingredients);
     }
 
     @FXML
