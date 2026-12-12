@@ -12,17 +12,19 @@ import ph.edu.dlsu.kiosk.model.account.permission.PermissionSet;
 import ph.edu.dlsu.kiosk.model.common.Id;
 import ph.edu.dlsu.kiosk.model.eatery.Eatery;
 
+import java.util.UUID;
+
 public class EateryAccount extends Account implements Copyable<EateryAccount> {
     @Getter
-    private final @NonNull Id<Eatery, Integer> eateryId;
+    private final @NonNull Id<Eatery, UUID> eateryId;
 
     @Getter
     @Setter
     private @NonNull PermissionSet<EateryPermission> permissions;
 
     public EateryAccount(
-            @NonNull Id<Account, Integer> id,
-            @NonNull Id<Eatery, Integer> eateryId,
+            @NonNull Id<Account, UUID> id,
+            @NonNull Id<Eatery, UUID> eateryId,
             @NonNull AccountName name,
             @NonNull Email email,
             @NonNull Password password,
