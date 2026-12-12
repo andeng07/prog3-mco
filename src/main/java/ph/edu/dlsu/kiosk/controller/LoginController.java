@@ -68,6 +68,7 @@ public class LoginController {
         Optional<Account> accountResult =
                 accountRepository.getAccount(emailResult.getValue());
 
+
         if (accountResult.isEmpty()) {
             showError("Cannot find account");
             return;
@@ -77,6 +78,11 @@ public class LoginController {
 
         if (!matchesAccountType(account, accountType)) {
             showError("Cannot find account");
+            return;
+        }
+
+        if (!account.getPassword().equals(passwordResult.getValue())){
+            showError("Wrong password!");
             return;
         }
 
