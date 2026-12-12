@@ -6,9 +6,11 @@ import ph.edu.dlsu.kiosk.model.common.Name;
 import ph.edu.dlsu.kiosk.model.menu.MenuItem;
 import ph.edu.dlsu.kiosk.model.menu.Price;
 
+import java.util.UUID;
+
 @Value
 public class OrderLine {
-    Id<MenuItem, Integer> menuItemId;
+    Id<MenuItem, UUID> menuItemId;
     Name menuItemName;
     Price unitPrice;
     Quantity quantity;

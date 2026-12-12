@@ -2,6 +2,7 @@ package ph.edu.dlsu.kiosk.model.order;
 
 import lombok.*;
 import ph.edu.dlsu.kiosk.model.common.Id;
+import ph.edu.dlsu.kiosk.model.customer.Customer;
 import ph.edu.dlsu.kiosk.model.eatery.Eatery;
 import ph.edu.dlsu.kiosk.model.menu.Price;
 
@@ -32,9 +33,10 @@ public class Order {
     );
 
     @EqualsAndHashCode.Include
-    private final @NonNull Id<Order, Integer> id;
+    private final @NonNull Id<Order, UUID> id;
 
-    private final @NonNull Id<Eatery, Integer> eateryId;
+    private final @NonNull Id<Eatery, UUID> eateryId;
+    private final @NonNull Id<Customer, UUID> customerId;
     private final @NonNull Fulfillment fulfillment;
     @Getter(AccessLevel.NONE)
     private final @NonNull List<OrderLine> orderLines;
@@ -42,14 +44,14 @@ public class Order {
     private final @NonNull List<OrderEvent> history;
 
     public Order(Order other) {
-        this(other.getId(), other.getEateryId(), other.getFulfillment(), other.getOrderLines(), other.getHistory());
+        this(other.getId(), other.getEateryId(), other.getCustomerId(), other.getFulfillment(), other.getOrderLines(), other.getHistory());
     }
 
     public Price getTotalPrice() {
         return Price.ofCentavos(
                 orderLines.stream()
-                        .mapToLong(it -> it.getUnitPrice().getValue() * it.getQuantity().getValue())
-                        .sum() + fulfillment.getFulfillmentFee().getValue()
+                        .mapToLong(it -> it.getUnitPrice().getCentavos() * it.getQuantity().getValue())
+                        .sum() + fulfillment.getFulfillmentFee().getCentavos()
         ).getValue();
     }
 
