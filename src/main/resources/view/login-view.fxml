@@ -70,6 +70,10 @@
             </VBox.margin>
         </Button>
 
+        <Button maxWidth="Infinity" onAction="#handleCustomer"
+                style="-fx-background-color: #e6f2ec; -fx-text-fill: #00562b; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 10 0; -fx-cursor: hand;"
+                text="Order as a Customer"/>
+
         <Label fx:id="statusLabel" alignment="CENTER" maxWidth="Infinity"
                style="-fx-text-fill: #d32f2f; -fx-font-size: 12px;" wrapText="true"/>
     </VBox>
