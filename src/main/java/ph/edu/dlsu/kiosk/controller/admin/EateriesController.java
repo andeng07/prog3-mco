@@ -1,7 +1,6 @@
 
 package ph.edu.dlsu.kiosk.controller.admin;
 
-import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -10,7 +9,6 @@ import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.geometry.Insets;
 
-import ph.edu.dlsu.kiosk.model.account.Account;
 import ph.edu.dlsu.kiosk.model.account.AccountName;
 import ph.edu.dlsu.kiosk.model.account.Password;
 import ph.edu.dlsu.kiosk.model.account.permission.PermissionSet;
@@ -24,6 +22,7 @@ import ph.edu.dlsu.kiosk.persistence.AccountRepository;
 import ph.edu.dlsu.kiosk.persistence.EateryRepository;
 
 import java.util.Optional;
+import java.util.UUID;
 
 public class EateriesController {
     @FXML private Button addEateryButton;
@@ -31,7 +30,6 @@ public class EateriesController {
     @FXML private Button deleteEateryButton;
 
     @FXML private TableView<Eatery> eateriesTable;
-    @FXML private TableColumn<Eatery, Integer> eateryIdColumn;
     @FXML private TableColumn<Eatery, String> eateryNameColumn;
     @FXML private TableColumn<Eatery, String> eateryEmailColumn;
     @FXML private TableColumn<Eatery, String> eateryPhoneColumn;
@@ -46,11 +44,6 @@ public class EateriesController {
 
     @FXML
     private void initialize() {
-        eateryIdColumn.setCellValueFactory(cell ->
-                new SimpleObjectProperty<>(
-                        cell.getValue().getId().getValue()
-                )
-        );
 
         eateryNameColumn.setCellValueFactory(cell ->
                 new SimpleStringProperty(
@@ -163,17 +156,11 @@ public class EateriesController {
             return;
         }
 
-        int eateryId = eateryRepository.getEateries().stream()
-                .mapToInt(it -> it.getId().getValue())
-                .max()
-                .orElse(0) + 1;
+        UUID eateryId = UUID.randomUUID();
 
-        int accountId = accountRepository.getAccounts().stream()
-                .mapToInt(it -> it.getId().getValue())
-                .max()
-                .orElse(0) + 1;
+        UUID accountId = UUID.randomUUID();
 
-        Id<Eatery, Integer> newEateryId = new Id<>(eateryId);
+        Id<Eatery, UUID> newEateryId = new Id<>(eateryId);
 
         Eatery eatery = new Eatery(
                 newEateryId,
@@ -185,7 +172,7 @@ public class EateriesController {
         );
 
         EateryAccount account = new EateryAccount(
-                new Id<Account, Integer>(accountId),
+                new Id<>(accountId),
                 newEateryId,
                 accountName,
                 accountEmail,
